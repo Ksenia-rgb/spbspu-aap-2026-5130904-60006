@@ -19,7 +19,8 @@ void Rectangle::move(float shift_x, float shift_y) noexcept
 
 void Rectangle::scale(float coef) noexcept
 {
-  if (coef <= 0) {
+  if (coef <= 0)
+  {
     return;
   }
   width *= coef;

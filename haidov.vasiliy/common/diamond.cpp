@@ -19,7 +19,8 @@ void Diamond::move(float shift_x, float shift_y) noexcept
 
 void Diamond::scale(float coef) noexcept
 {
-  if (coef <= 0) {
+  if (coef <= 0)
+  {
     return;
   }
   width *= coef;

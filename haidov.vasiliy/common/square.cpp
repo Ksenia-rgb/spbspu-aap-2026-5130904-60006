@@ -21,7 +21,8 @@ void Square::move(float shift_x, float shift_y) noexcept
 
 void Square::scale(float coef) noexcept
 {
-  if (coef <= 0) {
+  if (coef <= 0)
+  {
     return;
   }
   width_ *= coef;
