@@ -16,7 +16,7 @@ namespace haidov {
   const Diamond diam1(3.5, 4.6, {8.0, -5.3});
   const Diamond diam2(0.87, 9.35, {1.52, -4.2});
 
-  void print(Shape* const* shapes, size_t shapes_len)
+  void print(const Shape* const* shapes, size_t shapes_len)
   {
     for (size_t i = 0; i < shapes_len; i++) {
       const auto shape = shapes[i];
