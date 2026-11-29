@@ -25,7 +25,7 @@ namespace baranov
             throw std::length_error("Input is too long");
           }
 
-          std::size_t new_capacity = capacity * 2;
+          const std::size_t new_capacity = capacity * 2;
           char * expanded = new char[new_capacity];
 
           for (std::size_t i = 0; i < size; ++i)
@@ -42,7 +42,7 @@ namespace baranov
         ++size;
       }
 
-      if (input.bad() || (input.fail() && !input.eof()))
+      if (input.bad() || (input.fail() && !input.eof()) || (input.eof() && size == 0))
       {
         throw std::runtime_error("Input error");
       }
@@ -63,12 +63,12 @@ namespace baranov
 
     for (std::size_t i = 0; source[i] != '\0'; ++i)
     {
-      unsigned char symbol = source[i];
-      int lower = std::tolower(symbol);
+      const unsigned char symbol = source[i];
+      const int lower = std::tolower(symbol);
 
       if (lower != 'a' && lower != 'e' &&
           lower != 'i' && lower != 'o' &&
-          lower != 'u' && lower != 'y')
+          lower != 'u')
       {
         dest[j] = source[i];
         ++j;
