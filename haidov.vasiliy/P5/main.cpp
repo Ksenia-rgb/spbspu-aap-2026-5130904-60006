@@ -9,6 +9,12 @@ namespace haidov {
   const int CORRECT_RESULT = 0;
   const int INPUT_ERROR = 1;
   const int MEMORY_ERROR = 2;
+  const Rectangle rect1(10.0, 30.0, {5.0, -0.3});
+  const Rectangle rect2(5.0, 12.25, {1.2, -2.14});
+  const Square sq1(5.0, {1.0, 2.0});
+  const Square sq2(7.8, {5.98, -60.3});
+  const Diamond diam1(3.5, 4.6, {8.0, -5.3});
+  const Diamond diam2(0.87, 9.35, {1.52, -4.2});
 
   void print(Shape* const* shapes, size_t shapes_len)
   {
@@ -21,12 +27,6 @@ namespace haidov {
   int lab()
   {
     const size_t shapes_len = 6;
-    Rectangle rect1(10.0, 30.0, {5.0, -0.3});
-    Rectangle rect2(5.0, 12.25, {1.2, -2.14});
-    Square sq1(5.0, {1.0, 2.0});
-    Square sq2(7.8, {5.98, -60.3});
-    Diamond diam1(3.5, 4.6, {8.0, -5.3});
-    Diamond diam2(0.87, 9.35, {1.52, -4.2});
     Shape* const shapes[shapes_len] = {&rect1, &rect2, &sq1, &sq2, &diam1, &diam2};
     print(shapes, shapes_len);
     float x = 0;
