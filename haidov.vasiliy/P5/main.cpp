@@ -36,6 +36,10 @@ namespace haidov {
       std::cerr << "Input error";
       return INPUT_ERROR;
     }
+    if (scale < 0) {
+      std::cerr << "Wrong scale";
+      return INPUT_ERROR;
+    }
     point_t shift{x, y};
     for (size_t i = 0; i < shapes_len; i++) {
       if (i % 2 == 0) {
