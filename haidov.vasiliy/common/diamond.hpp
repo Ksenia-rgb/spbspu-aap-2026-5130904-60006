@@ -5,7 +5,8 @@
 
 #include "../common/shape.hpp"
 
-class Diamond : public Shape, rectangle_t {
+class Diamond: public Shape, rectangle_t
+{
 public:
   Diamond(float width, float height, point_t pos);
   float getArea() const noexcept override;
