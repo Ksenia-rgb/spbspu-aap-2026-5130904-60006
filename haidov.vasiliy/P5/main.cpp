@@ -68,12 +68,11 @@ namespace haidov {
       std::cerr << "Wrong scale";
       return INPUT_ERROR;
     }
-    point_t shift{x, y};
     for (size_t i = 0; i < shapes_len; i++) {
       if (i % 2 == 0) {
         shapes[i]->move(x, y);
       } else {
-        shapes[i]->move(shift);
+        shapes[i]->move({x, y});
       }
       shapes[i]->scale(scale);
     }
