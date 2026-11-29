@@ -5,7 +5,8 @@
 
 #include "../common/shape.hpp"
 
-class Square : public Shape {
+class Square: public Shape
+{
 public:
   Square(float width, point_t pos);
   float getArea() const noexcept override;
