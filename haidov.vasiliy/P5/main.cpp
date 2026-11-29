@@ -5,7 +5,8 @@
 #include "../common/square.hpp"
 #include "../common/diamond.hpp"
 
-namespace haidov {
+namespace haidov
+{
   const int CORRECT_RESULT = 0;
   const int INPUT_ERROR = 1;
   const int MEMORY_ERROR = 2;
@@ -40,7 +41,8 @@ namespace haidov {
 
   void print(Shape* const* shapes, size_t shapes_len)
   {
-    for (size_t i = 0; i < shapes_len; i++) {
+    for (size_t i = 0; i < shapes_len; i++)
+    {
       const auto shape = shapes[i];
       std::cout << (*shape) << "\n";
     }
@@ -60,18 +62,24 @@ namespace haidov {
     float x = 0;
     float y = 0;
     float scale = 0;
-    if (!(std::cin >> x >> y >> scale)) {
+    if (!(std::cin >> x >> y >> scale))
+    {
       std::cerr << "Input error";
       return INPUT_ERROR;
     }
-    if (scale < 0) {
+    if (scale < 0)
+    {
       std::cerr << "Wrong scale";
       return INPUT_ERROR;
     }
-    for (size_t i = 0; i < shapes_len; i++) {
-      if (i % 2 == 0) {
+    for (size_t i = 0; i < shapes_len; i++)
+    {
+      if (i % 2 == 0)
+      {
         shapes[i]->move(x, y);
-      } else {
+      }
+      else
+      {
         shapes[i]->move({x, y});
       }
       shapes[i]->scale(scale);
