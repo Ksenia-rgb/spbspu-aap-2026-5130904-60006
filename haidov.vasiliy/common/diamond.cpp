@@ -1,6 +1,8 @@
 #include "../common/diamond.hpp"
 #include <limits>
 
+const float notMagicalNumber = 2.0;
+
 Diamond::Diamond(float width, float height, point_t pos):
   rectangle_t{width, height, pos}
 {}
@@ -28,7 +30,7 @@ void Diamond::scale(float coef) noexcept
 
 float Diamond::getArea() const noexcept
 {
-  return width * height / 2.0;
+  return width * height / notMagicalNumber;
 }
 
 rectangle_t Diamond::getFrameRect() const noexcept
