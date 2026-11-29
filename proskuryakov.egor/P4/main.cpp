@@ -70,8 +70,8 @@ char * proskuryakov::commonSymbols(char * dest, const char * src1, const char * 
     return dest;
   }
 
-  int in_second[table_size] = {};
-  int already_added[table_size] = {};
+  bool in_second[table_size] = {};
+  bool already_added[table_size] = {};
 
   for (std::size_t i = 0; src2[i] != '\0'; ++i) {
     in_second[static_cast< unsigned char >(src2[i])] = 1;
@@ -96,7 +96,7 @@ int proskuryakov::hasRepeats(const char * src) noexcept
     return 0;
   }
 
-  int seen[table_size] = {};
+  bool seen[table_size] = {};
 
   for (std::size_t i = 0; src[i] != '\0'; ++i) {
     const unsigned char ch = static_cast< unsigned char >(src[i]);
