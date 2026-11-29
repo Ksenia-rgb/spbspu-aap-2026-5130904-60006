@@ -5,7 +5,8 @@
 
 #include "../common/base-types.hpp"
 
-class Shape {
+class Shape
+{
 public:
   virtual ~Shape() = default;
 
@@ -16,7 +17,8 @@ public:
   virtual void scale(float coef) noexcept = 0;
 
   virtual std::ostream &serialize(std::ostream &os) const noexcept = 0;
-  friend std::ostream &operator<<(std::ostream &os, const Shape &shape) {
+  friend std::ostream &operator<<(std::ostream &os, const Shape &shape)
+  {
     return shape.serialize(os);
   }
 };
