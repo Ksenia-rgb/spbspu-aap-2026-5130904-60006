@@ -5,22 +5,42 @@
 #include "../common/square.hpp"
 #include "../common/diamond.hpp"
 
-namespace haidov
-{
+namespace haidov {
   const int CORRECT_RESULT = 0;
   const int INPUT_ERROR = 1;
   const int MEMORY_ERROR = 2;
-  const Rectangle rect1(10.0, 30.0, {5.0, -0.3});
-  const Rectangle rect2(5.0, 12.25, {1.2, -2.14});
-  const Square sq1(5.0, {1.0, 2.0});
-  const Square sq2(7.8, {5.98, -60.3});
-  const Diamond diam1(3.5, 4.6, {8.0, -5.3});
-  const Diamond diam2(0.87, 9.35, {1.52, -4.2});
+
+  const float rect1width = 10.0;
+  const float rect1height = 30.0;
+  const float rect1x = 5.0;
+  const float rect1y = -0.3;
+
+  const float rect2width = 5.0;
+  const float rect2height = 12.25;
+  const float rect2x = 1.2;
+  const float rect2y = -2.14;
+
+  const float sq1width = 5.0;
+  const float sq1x = 1.0;
+  const float sq1y = 2.0;
+
+  const float sq2width = 7.8;
+  const float sq2x = 5.98;
+  const float sq2y = -60.3;
+
+  const float diam1width = 3.5;
+  const float diam1height = 4.6;
+  const float diam1x = 8.0;
+  const float diam1y = -5.34;
+
+  const float diam2width = 0.87;
+  const float diam2height = 9.35;
+  const float diam2x = 1.52;
+  const float diam2y = -4.2;
 
   void print(Shape* const* shapes, size_t shapes_len)
   {
-    for (size_t i = 0; i < shapes_len; i++)
-    {
+    for (size_t i = 0; i < shapes_len; i++) {
       const auto shape = shapes[i];
       std::cout << (*shape) << "\n";
     }
@@ -29,26 +49,30 @@ namespace haidov
   int lab()
   {
     const size_t shapes_len = 6;
-    const Shape* const shapes[shapes_len] = {&rect1, &rect2, &sq1, &sq2, &diam1, &diam2};
+    Rectangle rect1(rect1width, rect1height, {rect1x, rect1y});
+    Rectangle rect2(rect2width, rect2height, {rect2x, rect2y});
+    Square sq1(sq1width, {sq1x, sq1y});
+    Square sq2(sq2width, {sq1x, sq1y});
+    Diamond diam1(diam1width, diam1height, {diam1x, diam1y});
+    Diamond diam2(diam2width, diam2height, {diam2x, diam2y});
+    Shape* const shapes[shapes_len] = {&rect1, &rect2, &sq1, &sq2, &diam1, &diam2};
     print(shapes, shapes_len);
     float x = 0;
     float y = 0;
     float scale = 0;
-    if (!(std::cin >> x >> y >> scale))
-    {
+    if (!(std::cin >> x >> y >> scale)) {
       std::cerr << "Input error";
       return INPUT_ERROR;
     }
-    point_t shift{x, y};
-    for (size_t i = 0; i < shapes_len; i++)
-    {
-      if (i % 2 == 0)
-      {
+    if (scale < 0) {
+      std::cerr << "Wrong scale";
+      return INPUT_ERROR;
+    }
+    for (size_t i = 0; i < shapes_len; i++) {
+      if (i % 2 == 0) {
         shapes[i]->move(x, y);
-      }
-      else
-      {
-        shapes[i]->move(shift);
+      } else {
+        shapes[i]->move({x, y});
       }
       shapes[i]->scale(scale);
     }
@@ -61,4 +85,3 @@ int main()
 {
   return haidov::lab();
 }
-
