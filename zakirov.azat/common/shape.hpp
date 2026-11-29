@@ -1,10 +1,12 @@
-#ifndef ZAKIROV_SHAPE_HPP
-#define ZAKIROV_SHAPE_HPP
+#ifndef SHAPE_HPP
+#define SHAPE_HPP
 
 #include "base-types.hpp"
 
-namespace zakirov {
-  class Shape {
+namespace zakirov
+{
+  class Shape
+  {
   public:
     virtual ~Shape() = default;
     virtual double getArea() const = 0;

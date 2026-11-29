@@ -1,10 +1,12 @@
-#ifndef ZAKIROV_ELLIPSE_HPP
-#define ZAKIROV_ELLIPSE_HPP
+#ifndef ELLIPSE_HPP
+#define ELLIPSE_HPP
 
 #include "../shape.hpp"
 
-namespace zakirov {
-  class Ellipse final: public Shape {
+namespace zakirov
+{
+  class Ellipse final: public Shape
+  {
   public:
     Ellipse(point_t pos, double radius_x, double radius_y);
     double getArea() const override;
