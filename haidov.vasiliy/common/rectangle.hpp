@@ -5,7 +5,8 @@
 
 #include "../common/shape.hpp"
 
-class Rectangle : public Shape, rectangle_t {
+class Rectangle: public Shape, rectangle_t
+{
 public:
   Rectangle(float width, float height, point_t pos);
   float getArea() const noexcept override;
