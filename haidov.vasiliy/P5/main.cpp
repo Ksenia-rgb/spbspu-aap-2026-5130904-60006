@@ -27,7 +27,7 @@ namespace haidov {
   int lab()
   {
     const size_t shapes_len = 6;
-    Shape* const shapes[shapes_len] = {&rect1, &rect2, &sq1, &sq2, &diam1, &diam2};
+    const Shape* const shapes[shapes_len] = {&rect1, &rect2, &sq1, &sq2, &diam1, &diam2};
     print(shapes, shapes_len);
     float x = 0;
     float y = 0;
