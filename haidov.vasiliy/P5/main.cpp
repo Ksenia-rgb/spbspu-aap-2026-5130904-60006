@@ -5,7 +5,8 @@
 #include "../common/square.hpp"
 #include "../common/diamond.hpp"
 
-namespace haidov {
+namespace haidov
+{
   const int CORRECT_RESULT = 0;
   const int INPUT_ERROR = 1;
   const int MEMORY_ERROR = 2;
