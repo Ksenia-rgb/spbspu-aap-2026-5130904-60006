@@ -5,7 +5,7 @@
 
 namespace braterskaia
 {
-  class Rubber : public Shape
+  class Rubber: public Shape
   {
   public:
     Rubber(const point_t& center, double outer_radius, double inner_radius, const point_t& inner_offset);

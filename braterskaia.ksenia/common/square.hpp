@@ -5,7 +5,7 @@
 
 namespace braterskaia
 {
-  class Square : public Shape
+  class Square: public Shape
   {
   public:
     Square(const point_t& pos, double side);

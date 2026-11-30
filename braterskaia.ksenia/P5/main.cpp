@@ -13,8 +13,7 @@ namespace braterskaia
     {
       const rectangle_t frame = shapes[i]->getFrameRect();
       std::cout << "Shape " << i + 1 << " Area: " << shapes[i]->getArea() << '\n';
-      std::cout << "  Frame: pos(" << frame.pos.x << ", " << frame.pos.y <<
-        ") w=" << frame.width << " h=" << frame.height << '\n';
+      std::cout << "  Frame: pos(" << frame.pos.x << ", " << frame.pos.y << ") w=" << frame.width << " h=" << frame.height << '\n';
       total_area += shapes[i]->getArea();
     }
     std::cout << "Total Area: " << total_area << '\n';
