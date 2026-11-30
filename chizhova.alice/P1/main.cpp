@@ -5,79 +5,84 @@ namespace chizhova
 {
   int run()
   {
-    std::size_t max_len = 0;
-    std::size_t curr_len = 0;
-    bool is_first = true;
-    int prev = 0;
-    std::size_t count_grt_lss = 0;
-    int p1 = 0;
-    int p2 = 0;
-    int p3 = 0;
-    int state = 0;
-    int x = 0;
+    constexpr int kErrorCode = 1;
+    constexpr int kSuccessCode = 0;
 
-    while (std::cin >> x)
+    std::size_t max_length = 0;
+    std::size_t current_length = 0;
+    bool is_first = true;
+    int previous_value = 0;
+    std::size_t count_greater_less = 0;
+    
+    int first_value = 0;
+    int second_value = 0;
+    int third_value = 0;
+    int state = 0;
+    int current_value = 0;
+
+    while (std::cin >> current_value)
     {
-      if (x == 0)
+      if (current_value == 0)
       {
         break;
       }
 
       if (is_first)
       {
-        prev = x;
-        curr_len = 1;
-        max_len = 1;
+        previous_value = current_value;
+        current_length = 1;
+        max_length = 1;
         is_first = false;
       }
       else
       {
-        if (x >= prev)
+        if (current_value >= previous_value)
         {
-          ++curr_len;
+          ++current_length;
         }
         else
         {
-          curr_len = 1;
+          current_length = 1;
         }
-        if (curr_len > max_len)
+
+        if (current_length > max_length)
         {
-          max_len = curr_len;
+          max_length = current_length;
         }
-        prev = x;
+        previous_value = current_value;
       }
 
       if (state == 0)
       {
-        p1 = x;
+        first_value = current_value;
         state = 1;
       }
       else if (state == 1)
       {
-        p2 = x;
+        second_value = current_value;
         state = 2;
       }
       else
       {
-        p3 = x;
-        if (p1 > p2 && p2 > p3)
+        third_value = current_value;
+        if (first_value > second_value && second_value > third_value)
         {
-          ++count_grt_lss;
+          ++count_greater_less;
         }
-        p1 = p2;
-        p2 = p3;
+        first_value = second_value;
+        second_value = third_value;
       }
     }
 
-    if (std::cin.bad() || (std::cin.fail() && !std::cin.eof()))
+    if (std::cin.fail())
     {
       std::cerr << "Unexpected input\n";
-      return 1;
+      return kErrorCode;
     }
 
-    std::cout << max_len << "\n";
-    std::cout << count_grt_lss << "\n";
-    return 0;
+    std::cout << max_length << "\n";
+    std::cout << count_greater_less << "\n";
+    return kSuccessCode;
   }
 }
 
