@@ -14,22 +14,26 @@ Regular::Regular(point_t center, int vertexCount, double radius)
     : center_(center), vertexCount_(vertexCount), radius_(radius)
 {
     if (vertexCount < 3) {
-        throw std::invalid_argument("Regular: количество углов должно быть не меньше трёх");
+        throw std::invalid_argument(
+            "Regular: количество углов должно быть не меньше трёх");
     }
     if (!(radius > 0.0)) {
-        throw std::invalid_argument("Regular: радиус должен быть положительным");
+        throw std::invalid_argument(
+            "Regular: радиус должен быть положительным");
     }
 }
 
 point_t Regular::vertex(int i) const
 {
     const double angle = 2.0 * PI * i / vertexCount_;
-    return {center_.x + radius_ * std::cos(angle), center_.y + radius_ * std::sin(angle)};
+    return {center_.x + radius_ * std::cos(angle),
+            center_.y + radius_ * std::sin(angle)};
 }
 
 double Regular::getArea() const
 {
-    return vertexCount_ * radius_ * radius_ * std::sin(2.0 * PI / vertexCount_) / 2.0;
+    return vertexCount_ * radius_ * radius_
+           * std::sin(2.0 * PI / vertexCount_) / 2.0;
 }
 
 rectangle_t Regular::getFrameRect() const
@@ -44,7 +48,8 @@ rectangle_t Regular::getFrameRect() const
         minY = std::min(minY, v.y);
         maxY = std::max(maxY, v.y);
     }
-    return {maxX - minX, maxY - minY, {(minX + maxX) / 2.0, (minY + maxY) / 2.0}};
+    return {maxX - minX, maxY - minY,
+            {(minX + maxX) / 2.0, (minY + maxY) / 2.0}};
 }
 
 void Regular::move(point_t newCenter)
@@ -61,7 +66,8 @@ void Regular::move(double dx, double dy)
 void Regular::scale(double coefficient)
 {
     if (!(coefficient > 0.0)) {
-        throw std::invalid_argument("Regular::scale: коэффициент должен быть положительным");
+        throw std::invalid_argument(
+            "Regular::scale: коэффициент должен быть положительным");
     }
     radius_ *= coefficient;
 }

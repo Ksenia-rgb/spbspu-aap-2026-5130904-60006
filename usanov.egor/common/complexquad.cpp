@@ -16,7 +16,8 @@ double cross(point_t a, point_t b)
     return a.x * b.y - a.y * b.x;
 }
 
-bool segmentIntersection(point_t a, point_t b, point_t c, point_t d, point_t& out)
+bool segmentIntersection(point_t a, point_t b, point_t c, point_t d,
+                         point_t& out)
 {
     const point_t ab = sub(b, a);
     const point_t cd = sub(d, c);
@@ -40,12 +41,16 @@ Complexquad::Complexquad(point_t p1, point_t p2, point_t p3, point_t p4)
     : vertices_{p1, p2, p3, p4}, center_{0.0, 0.0}, shift_(0)
 {
     point_t o{0.0, 0.0};
-    if (segmentIntersection(vertices_[0], vertices_[1], vertices_[2], vertices_[3], o)) {
+    if (segmentIntersection(vertices_[0], vertices_[1], vertices_[2],
+                            vertices_[3], o)) {
         shift_ = 0;
-    } else if (segmentIntersection(vertices_[1], vertices_[2], vertices_[3], vertices_[0], o)) {
+    } else if (segmentIntersection(vertices_[1], vertices_[2],
+                                   vertices_[3], vertices_[0], o)) {
         shift_ = 1;
     } else {
-        throw std::invalid_argument("Complexquad: вершины должны задавать четырёхугольник с самопересечением");
+        throw std::invalid_argument(
+            "Complexquad: вершины должны задавать четырёхугольник "
+            "с самопересечением");
     }
     center_ = o;
 }
@@ -57,8 +62,10 @@ point_t Complexquad::vertex(int i) const
 
 double Complexquad::getArea() const
 {
-    const double loop1 = std::fabs(cross(sub(vertex(1), center_), sub(vertex(2), center_)));
-    const double loop2 = std::fabs(cross(sub(vertex(3), center_), sub(vertex(0), center_)));
+    const double loop1 =
+        std::fabs(cross(sub(vertex(1), center_), sub(vertex(2), center_)));
+    const double loop2 =
+        std::fabs(cross(sub(vertex(3), center_), sub(vertex(0), center_)));
     return (loop1 + loop2) / 2.0;
 }
 
@@ -72,7 +79,8 @@ rectangle_t Complexquad::getFrameRect() const
         minY = std::min(minY, vertices_[i].y);
         maxY = std::max(maxY, vertices_[i].y);
     }
-    return {maxX - minX, maxY - minY, {(minX + maxX) / 2.0, (minY + maxY) / 2.0}};
+    return {maxX - minX, maxY - minY,
+            {(minX + maxX) / 2.0, (minY + maxY) / 2.0}};
 }
 
 void Complexquad::move(point_t newCenter)
@@ -93,7 +101,8 @@ void Complexquad::move(double dx, double dy)
 void Complexquad::scale(double coefficient)
 {
     if (!(coefficient > 0.0)) {
-        throw std::invalid_argument("Complexquad::scale: коэффициент должен быть положительным");
+        throw std::invalid_argument(
+            "Complexquad::scale: коэффициент должен быть положительным");
     }
     for (point_t& v : vertices_) {
         v.x = center_.x + coefficient * (v.x - center_.x);

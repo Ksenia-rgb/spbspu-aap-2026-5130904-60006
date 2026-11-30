@@ -27,17 +27,20 @@ point_t centerOf(const Shape& shape)
     throw std::logic_error("centerOf: неизвестный тип фигуры");
 }
 
-void scaleAll(Shape* const shapes[], std::size_t count, point_t center, double k)
+void scaleAll(Shape* const shapes[], std::size_t count, point_t center,
+              double k)
 {
     for (std::size_t i = 0; i < count; ++i) {
         const point_t c = centerOf(*shapes[i]);
         shapes[i]->scale(k);
-        const point_t target{center.x + k * (c.x - center.x), center.y + k * (c.y - center.y)};
+        const point_t target{center.x + k * (c.x - center.x),
+                             center.y + k * (c.y - center.y)};
         shapes[i]->move(target);
     }
 }
 
-void printShapes(const char* title, const char* const names[], Shape* const shapes[], std::size_t count)
+void printShapes(const char* title, const char* const names[],
+                 Shape* const shapes[], std::size_t count)
 {
     std::cout << "--- " << title << " ---\n";
 
@@ -65,15 +68,16 @@ void printShapes(const char* title, const char* const names[], Shape* const shap
             maxY = std::max(maxY, top);
         }
 
-        std::cout << names[i] << ": площадь = " << area << "\n";
-        std::cout << "  ограничивающий прямоугольник: центр (" << frame.pos.x << ", " << frame.pos.y
-                  << "), ширина = " << frame.width << ", высота = " << frame.height << "\n";
+        std::cout << names[i] << "\n";
+        std::cout << "  area: " << area << "\n";
+        std::cout << "  frame: (" << frame.pos.x << ", " << frame.pos.y
+                  << ") " << frame.width << " x " << frame.height << "\n";
     }
 
-    std::cout << "Суммарная площадь: " << totalArea << "\n";
-    std::cout << "Ограничивающий прямоугольник всех фигур: центр ("
-              << (minX + maxX) / 2.0 << ", " << (minY + maxY) / 2.0
-              << "), ширина = " << maxX - minX << ", высота = " << maxY - minY << "\n\n";
+    std::cout << "total area: " << totalArea << "\n";
+    std::cout << "total frame: (" << (minX + maxX) / 2.0 << ", "
+              << (minY + maxY) / 2.0 << ") " << maxX - minX << " x "
+              << maxY - minY << "\n\n";
 }
 
 }
@@ -85,32 +89,37 @@ int main()
     try {
         Rectangle rect1(point_t{0.0, 0.0}, 4.0, 2.0);
         Rectangle rect2(point_t{-5.0, -5.0}, point_t{-1.0, -3.0});
-        Complexquad quad(point_t{0.0, 0.0}, point_t{4.0, 4.0}, point_t{4.0, 0.0}, point_t{0.0, 4.0});
+        Complexquad quad(point_t{0.0, 0.0}, point_t{4.0, 4.0},
+                         point_t{4.0, 0.0}, point_t{0.0, 4.0});
         Regular polygon(point_t{10.0, 10.0}, 6, 3.0);
 
         Shape* shapes[] = {&rect1, &rect2, &quad, &polygon};
-        const char* names[] = {"Rectangle (центр)", "Rectangle (углы)", "Complexquad", "Regular"};
+        const char* names[] = {"Rectangle 1", "Rectangle 2",
+                               "Complexquad", "Regular"};
         const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
-        printShapes("До масштабирования", names, shapes, count);
+        printShapes("Before", names, shapes, count);
 
         std::cout << "Введите координаты точки масштабирования x y: ";
         double px = 0.0, py = 0.0;
-        if (!(std::cin >> px >> py) || !std::isfinite(px) || !std::isfinite(py)) {
-            std::cerr << "Ошибка: координаты точки должны быть действительными числами\n";
+        if (!(std::cin >> px >> py) || !std::isfinite(px)
+            || !std::isfinite(py)) {
+            std::cerr << "Ошибка: координаты точки должны быть "
+                      << "действительными числами\n";
             return 1;
         }
 
         std::cout << "Введите коэффициент масштабирования: ";
         double k = 0.0;
         if (!(std::cin >> k) || !std::isfinite(k) || k <= 0.0) {
-            std::cerr << "Ошибка: коэффициент масштабирования должен быть положительным числом\n";
+            std::cerr << "Ошибка: коэффициент масштабирования должен быть "
+                      << "положительным числом\n";
             return 1;
         }
 
         scaleAll(shapes, count, point_t{px, py}, k);
 
-        printShapes("После масштабирования", names, shapes, count);
+        printShapes("After", names, shapes, count);
     } catch (const std::exception& e) {
         std::cerr << "Ошибка: " << e.what() << "\n";
         return 1;
