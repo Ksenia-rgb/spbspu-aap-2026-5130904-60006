@@ -8,7 +8,7 @@ namespace pershinov {
   }
 
   rectangle_t Square::getFrameRect() const noexcept {
-    return {width, height, pos}; 
+    return {width, height, pos};
   }
 
   void Square::move(point_t a) noexcept {

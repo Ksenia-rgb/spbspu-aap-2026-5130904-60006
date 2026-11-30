@@ -8,7 +8,7 @@ namespace pershinov {
   }
 
   rectangle_t Rectangle::getFrameRect() const noexcept {
-    return {width, height, pos}; 
+    return {width, height, pos};
   }
 
   void Rectangle::move(point_t a) noexcept {
