@@ -1,8 +1,7 @@
 #include "shape-utils.hpp"
 #include <stdexcept>
 
-double aleshin::getTotalArea(const Shape * const * const shapes, const size_t n)
-{
+double aleshin::getTotalArea(const Shape *const *const shapes, const size_t n) {
   double sum = 0.0;
   for (size_t i = 0; i < n; ++i) {
     sum += shapes[i]->getArea();
@@ -10,8 +9,8 @@ double aleshin::getTotalArea(const Shape * const * const shapes, const size_t n)
   return sum;
 }
 
-aleshin::rectangle_t aleshin::getTotalFrameRect(const Shape * const * const shapes, const size_t n)
-{
+aleshin::rectangle_t
+aleshin::getTotalFrameRect(const Shape *const *const shapes, const size_t n) {
   if (n == 0) {
     return rectangle_t{0.0, 0.0, point_t{0.0, 0.0}};
   }
@@ -31,11 +30,11 @@ aleshin::rectangle_t aleshin::getTotalFrameRect(const Shape * const * const shap
     minY = b < minY ? b : minY;
     maxY = t > maxY ? t : maxY;
   }
-  return rectangle_t{maxX - minX, maxY - minY, point_t{(minX + maxX) / 2, (minY + maxY) / 2}};
+  return rectangle_t{maxX - minX, maxY - minY,
+                     point_t{(minX + maxX) / 2, (minY + maxY) / 2}};
 }
 
-void aleshin::scaleAbout(Shape & shape, const point_t p, const double k)
-{
+void aleshin::scaleAbout(Shape &shape, const point_t p, const double k) {
   if (k <= 0.0) {
     throw std::invalid_argument("scale coefficient must be positive");
   }
@@ -45,8 +44,8 @@ void aleshin::scaleAbout(Shape & shape, const point_t p, const double k)
   shape.move((c.x - p.x) * k, (c.y - p.y) * k);
 }
 
-void aleshin::scaleAll(Shape * const * const shapes, const size_t n, const point_t p, const double k)
-{
+void aleshin::scaleAll(Shape *const *const shapes, const size_t n,
+                       const point_t p, const double k) {
   if (k <= 0.0) {
     throw std::invalid_argument("scale coefficient must be positive");
   }
