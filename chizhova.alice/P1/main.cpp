@@ -8,69 +8,69 @@ namespace chizhova
     constexpr int kErrorCode = 1;
     constexpr int kSuccessCode = 0;
 
-    std::size_t max_length = 0;
-    std::size_t current_length = 0;
-    bool is_first = true;
-    int previous_value = 0;
-    std::size_t count_greater_less = 0;
+    std::size_t maxLength = 0;
+    std::size_t currentLength = 0;
+    bool isFirst = true;
+    int previousValue = 0;
+    std::size_t countGreaterLess = 0;
     
-    int first_value = 0;
-    int second_value = 0;
-    int third_value = 0;
+    int firstValue = 0;
+    int secondValue = 0;
+    int thirdValue = 0;
     int state = 0;
-    int current_value = 0;
+    int currentValue = 0;
 
-    while (std::cin >> current_value)
+    while (std::cin >> currentValue)
     {
-      if (current_value == 0)
+      if (currentValue == 0)
       {
         break;
       }
 
-      if (is_first)
+      if (isFirst)
       {
-        previous_value = current_value;
-        current_length = 1;
-        max_length = 1;
-        is_first = false;
+        previousValue = currentValue;
+        currentLength = 1;
+        maxLength = 1;
+        isFirst = false;
       }
       else
       {
-        if (current_value >= previous_value)
+        if (currentValue >= previousValue)
         {
-          ++current_length;
+          ++currentLength;
         }
         else
         {
-          current_length = 1;
+          currentLength = 1;
         }
 
-        if (current_length > max_length)
+        if (currentLength > maxLength)
         {
-          max_length = current_length;
+          maxLength = currentLength;
         }
-        previous_value = current_value;
+        previousValue = currentValue;
       }
 
       if (state == 0)
       {
-        first_value = current_value;
+        firstValue = currentValue;
         state = 1;
       }
       else if (state == 1)
       {
-        second_value = current_value;
+        secondValue = currentValue;
         state = 2;
       }
       else
       {
-        third_value = current_value;
-        if (first_value > second_value && second_value > third_value)
+        thirdValue = currentValue;
+        if (firstValue > secondValue && secondValue > thirdValue)
         {
-          ++count_greater_less;
+          ++countGreaterLess;
         }
-        first_value = second_value;
-        second_value = third_value;
+        firstValue = secondValue;
+        secondValue = thirdValue;
       }
     }
 
@@ -80,8 +80,8 @@ namespace chizhova
       return kErrorCode;
     }
 
-    std::cout << max_length << "\n";
-    std::cout << count_greater_less << "\n";
+    std::cout << maxLength << "\n";
+    std::cout << countGreaterLess << "\n";
     return kSuccessCode;
   }
 }
