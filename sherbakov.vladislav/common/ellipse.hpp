@@ -7,7 +7,7 @@ namespace sherbakov {
   class Ellipse : public Shape {
   public:
     Ellipse(double rx, double ry, const point_t& center);
-    
+
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& p) override;
