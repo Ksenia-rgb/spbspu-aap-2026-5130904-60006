@@ -5,7 +5,8 @@ aleshin::Square::Square(const point_t center, const double side):
   center_(center),
   side_(side)
 {
-  if (side <= 0.0) {
+  if (side <= 0.0)
+  {
     throw std::invalid_argument("square side must be positive");
   }
 }
@@ -33,7 +34,8 @@ void aleshin::Square::move(const double dx, const double dy)
 
 void aleshin::Square::scale(const double k)
 {
-  if (k <= 0.0) {
+  if (k <= 0.0)
+  {
     throw std::invalid_argument("scale coefficient must be positive");
   }
   side_ *= k;
