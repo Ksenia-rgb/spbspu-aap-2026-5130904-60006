@@ -5,6 +5,10 @@
 
 namespace sherbakov
 {
+  const double center_divisor = 3.0;
+  const double area_divisor = 2.0;
+  const double half = 2.0;
+
   Triangle::Triangle(const point_t& a, const point_t& b, const point_t& c):
     a_(a),
     b_(b),
@@ -13,22 +17,22 @@ namespace sherbakov
 
   point_t Triangle::getCenter() const
   {
-    return {(a_.x + b_.x + c_.x) / 3.0, (a_.y + b_.y + c_.y) / 3.0};
+    return {(a_.x + b_.x + c_.x) / center_divisor, (a_.y + b_.y + c_.y) / center_divisor};
   }
 
   double Triangle::getArea() const
   {
-    return std::abs((a_.x * (b_.y - c_.y) + b_.x * (c_.y - a_.y) + c_.x * (a_.y - b_.y)) / 2.0);
+    return std::abs((a_.x * (b_.y - c_.y) + b_.x * (c_.y - a_.y) + c_.x * (a_.y - b_.y)) / area_divisor);
   }
 
   rectangle_t Triangle::getFrameRect() const
   {
-    double minX = std::min({a_.x, b_.x, c_.x});
-    double maxX = std::max({a_.x, b_.x, c_.x});
-    double minY = std::min({a_.y, b_.y, c_.y});
-    double maxY = std::max({a_.y, b_.y, c_.y});
+    double min_x = std::min({a_.x, b_.x, c_.x});
+    double max_x = std::max({a_.x, b_.x, c_.x});
+    double min_y = std::min({a_.y, b_.y, c_.y});
+    double max_y = std::max({a_.y, b_.y, c_.y});
 
-    return {maxX - minX, maxY - minY, {(minX + maxX) / 2.0, (minY + maxY) / 2.0}};
+    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / half, (min_y + max_y) / half}};
   }
 
   void Triangle::move(const point_t& p)

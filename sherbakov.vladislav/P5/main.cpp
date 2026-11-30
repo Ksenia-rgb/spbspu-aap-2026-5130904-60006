@@ -9,20 +9,31 @@
 
 using namespace sherbakov;
 
+сonst double half = 2.0;
+const double rect_w = 4.0;
+const double rect_h = 2.0;
+const double ellipse_rx = 3.0;
+const double ellipse_ry = 1.5;
+const double ellipse_x = 5.0;
+const double ellipse_y = 5.0;
+const double tri_bx = 4.0;
+const double tri_cy = 3.0;
+const double zero = 0.0;
+
 rectangle_t getOverallFrameRect(Shape** shapes, size_t count)
 {
   rectangle_t overall = shapes[0]->getFrameRect();
   for (size_t i = 1; i < count; ++i)
   {
     rectangle_t r = shapes[i]->getFrameRect();
-    double minX = std::min(overall.pos.x - overall.width / 2, r.pos.x - r.width / 2);
-    double maxX = std::max(overall.pos.x + overall.width / 2, r.pos.x + r.width / 2);
-    double minY = std::min(overall.pos.y - overall.height / 2, r.pos.y - r.height / 2);
-    double maxY = std::max(overall.pos.y + overall.height / 2, r.pos.y + r.height / 2);
+    double min_x = std::min(overall.pos.x - overall.width / half, r.pos.x - r.width / half);
+    double max_x = std::max(overall.pos.x + overall.width / half, r.pos.x + r.width / half);
+    double min_y = std::min(overall.pos.y - overall.height / half, r.pos.y - r.height / half);
+    double max_y = std::max(overall.pos.y + overall.height / half, r.pos.y + r.height / half);
 
-    overall.width = maxX - minX;
-    overall.height = maxY - minY;
-    overall.pos = {(minX + maxX) / 2.0, (minY + maxY) / 2.0};
+    overall.width = max_x - min_x;
+    overall.height = max_y - min_y;
+    overall.pos = {(min_x + max_x) / half, (min_y + max_y) / half};
   }
   return overall;
 }
@@ -69,9 +80,9 @@ int main()
 
   try
   {
-    shapes[0] = new Rectangle(4.0, 2.0, {0.0, 0.0});
-    shapes[1] = new Ellipse(3.0, 1.5, {5.0, 5.0});
-    shapes[2] = new Triangle({0.0, 0.0}, {4.0, 0.0}, {0.0, 3.0});
+    shapes[0] = new Rectangle(rect_w, rect_h, {zero, zero});
+    shapes[1] = new Ellipse(ellipse_rx, ellipse_ry, {ellipse_x, ellipse_y});
+    shapes[2] = new Triangle({zero, zero}, {tri_bx, zero}, {zero, tri_cy});
   }
   catch (const std::exception& e)
   {

@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace sherbakov {
-  class Ellipse : public Shape {
+namespace sherbakov
+{
+  class Ellipse: public Shape
+  {
   public:
     Ellipse(double rx, double ry, const point_t& center);
 

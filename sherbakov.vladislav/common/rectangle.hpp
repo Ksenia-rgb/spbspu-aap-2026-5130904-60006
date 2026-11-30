@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace sherbakov {
-  class Rectangle : public Shape {
+namespace sherbakov
+{
+  class Rectangle: public Shape
+  {
   public:
     Rectangle(double width, double height, const point_t& center);
 

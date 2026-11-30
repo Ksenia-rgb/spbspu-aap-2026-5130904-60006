@@ -3,8 +3,10 @@
 
 #include "base-types.hpp"
 
-namespace sherbakov {
-  class Shape {
+namespace sherbakov
+{
+  class Shape
+  {
   public:
     virtual ~Shape() = default;
 

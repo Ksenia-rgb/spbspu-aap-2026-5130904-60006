@@ -4,6 +4,9 @@
 
 namespace sherbakov
 {
+  const double two = 2.0;
+  const double neg_one = -1.0;
+
   Ellipse::Ellipse(double rx, double ry, const point_t& center):
     rx_(rx),
     ry_(ry),
@@ -17,13 +20,13 @@ namespace sherbakov
 
   double Ellipse::getArea() const
   {
-    const double PI = std::acos(-1.0);
+    const double PI = std::acos(neg_one);
     return PI * rx_ * ry_;
   }
 
   rectangle_t Ellipse::getFrameRect() const
   {
-    return {2 * rx_, 2 * ry_, center_};
+    return {two * rx_, two * ry_, center_};
   }
 
   void Ellipse::move(const point_t& p)
