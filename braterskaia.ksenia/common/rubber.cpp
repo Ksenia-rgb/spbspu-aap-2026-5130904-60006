@@ -7,6 +7,7 @@ namespace braterskaia
   namespace
   {
     const double PI = 3.14159265358979323846;
+    const double TWO = 2.0;
   }
 
   Rubber::Rubber(const point_t & center, double outer_radius, double inner_radius, const point_t & inner_offset):
@@ -19,7 +20,7 @@ namespace braterskaia
     {
       throw std::invalid_argument("Error: radii must be positive");
     }
-
+    
     const double dist = std::sqrt(inner_offset_.x * inner_offset_.x + inner_offset_.y * inner_offset_.y);
     if (dist + inner_radius_ >= outer_radius_)
     {
@@ -35,7 +36,7 @@ namespace braterskaia
   rectangle_t Rubber::getFrameRect() const
   {
     const point_t outer_center = {pos_.x - inner_offset_.x, pos_.y - inner_offset_.y};
-    return {outer_center, outer_radius_ * 2.0, outer_radius_ * 2.0};
+    return {outer_center, outer_radius_ * TWO, outer_radius_ * TWO};
   }
 
   void Rubber::move(const point_t & pos)
