@@ -25,11 +25,11 @@ rectangle_t getOverallFrameRect(Shape** shapes, size_t count)
   rectangle_t overall = shapes[0]->getFrameRect();
   for (size_t i = 1; i < count; ++i)
   {
-    rectangle_t r = shapes[i]->getFrameRect();
-    double min_x = std::min(overall.pos.x - overall.width / half, r.pos.x - r.width / half);
-    double max_x = std::max(overall.pos.x + overall.width / half, r.pos.x + r.width / half);
-    double min_y = std::min(overall.pos.y - overall.height / half, r.pos.y - r.height / half);
-    double max_y = std::max(overall.pos.y + overall.height / half, r.pos.y + r.height / half);
+    const rectangle_t r = shapes[i]->getFrameRect();
+    const double min_x = std::min(overall.pos.x - overall.width / half, r.pos.x - r.width / half);
+    const double max_x = std::max(overall.pos.x + overall.width / half, r.pos.x + r.width / half);
+    const double min_y = std::min(overall.pos.y - overall.height / half, r.pos.y - r.height / half);
+    const double max_y = std::max(overall.pos.y + overall.height / half, r.pos.y + r.height / half);
 
     overall.width = max_x - min_x;
     overall.height = max_y - min_y;
@@ -42,30 +42,30 @@ void scaleShapes(Shape** shapes, size_t count, const point_t& pivot, double k)
 {
   for (size_t i = 0; i < count; ++i)
   {
-    rectangle_t rect = shapes[i]->getFrameRect();
+    const rectangle_t rect = shapes[i]->getFrameRect();
     point_t newCenter;
     newCenter.x = pivot.x + (rect.pos.x - pivot.x) * k;
     newCenter.y = pivot.y + (rect.pos.y - pivot.y) * k;
-    shapes[i]->move(newCenter);
+    shapes[i]->move(new_center);
     shapes[i]->scale(k);
   }
 }
 
 void printShapesInfo(Shape** shapes, size_t count)
 {
-  double totalArea = 0;
+  double total_area = 0;
   for (size_t i = 0; i < count; ++i)
   {
-    rectangle_t rect = shapes[i]->getFrameRect();
+    const rectangle_t rect = shapes[i]->getFrameRect();
     std::cout << "Shape " << i + 1 << ":" << std::endl
               << "Area: " << shapes[i]->getArea() << std::endl
               << "Bounding Box: width = " << rect.width << ",height = " << rect.height << ",center = (" << rect.pos.x
               << ", " << rect.pos.y << ")" << std::endl;
-    totalArea += shapes[i]->getArea();
+    total_area += shapes[i]->getArea();
   }
-  std::cout << "Total area: " << totalArea << std::endl;
+  std::cout << "Total area: " << total_area << std::endl;
 
-  rectangle_t overall = getOverallFrameRect(shapes, count);
+  const rectangle_t overall = getOverallFrameRect(shapes, count);
   std::cout << "Overall Bounding Box:" << std::endl
             << "Width: " << overall.width << std::endl
             << "Height: " << overall.height << std::endl
@@ -98,7 +98,7 @@ int main()
   printShapesInfo(shapes, count);
 
   point_t pivot;
-  double k;
+  double k = 0.0;
   std::cout << "Enter pivot point (x y) and scale factor (k > 0): ";
 
   if (!(std::cin >> pivot.x >> pivot.y >> k))

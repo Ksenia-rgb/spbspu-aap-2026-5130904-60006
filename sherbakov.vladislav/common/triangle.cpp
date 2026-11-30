@@ -27,17 +27,17 @@ namespace sherbakov
 
   rectangle_t Triangle::getFrameRect() const
   {
-    double min_x = std::min({a_.x, b_.x, c_.x});
-    double max_x = std::max({a_.x, b_.x, c_.x});
-    double min_y = std::min({a_.y, b_.y, c_.y});
-    double max_y = std::max({a_.y, b_.y, c_.y});
+    const double min_x = std::min({a_.x, b_.x, c_.x});
+    const double max_x = std::max({a_.x, b_.x, c_.x});
+    const double min_y = std::min({a_.y, b_.y, c_.y});
+    const double max_y = std::max({a_.y, b_.y, c_.y});
 
     return {max_x - min_x, max_y - min_y, {(min_x + max_x) / half, (min_y + max_y) / half}};
   }
 
   void Triangle::move(const point_t& p)
   {
-    point_t center = getCenter();
+    const point_t center = getCenter();
     move(p.x - center.x, p.y - center.y);
   }
 
@@ -57,7 +57,7 @@ namespace sherbakov
     {
       throw std::invalid_argument("Scale factor must be positive");
     }
-    point_t center = getCenter();
+    const point_t center = getCenter();
 
     a_.x = center.x + (a_.x - center.x) * k;
     a_.y = center.y + (a_.y - center.y) * k;
