@@ -43,7 +43,7 @@ void scaleShapes(Shape** shapes, size_t count, const point_t& pivot, double k)
   for (size_t i = 0; i < count; ++i)
   {
     const rectangle_t rect = shapes[i]->getFrameRect();
-    point_t newCenter;
+    point_t new_center;
     newCenter.x = pivot.x + (rect.pos.x - pivot.x) * k;
     newCenter.y = pivot.y + (rect.pos.y - pivot.y) * k;
     shapes[i]->move(new_center);
