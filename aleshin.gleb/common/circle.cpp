@@ -7,7 +7,8 @@ aleshin::Circle::Circle(const point_t center, const double radius):
   center_(center),
   radius_(radius)
 {
-  if (radius <= 0.0) {
+  if (radius <= 0.0)
+  {
     throw std::invalid_argument("circle radius must be positive");
   }
 }
@@ -35,7 +36,8 @@ void aleshin::Circle::move(const double dx, const double dy)
 
 void aleshin::Circle::scale(const double k)
 {
-  if (k <= 0.0) {
+  if (k <= 0.0)
+  {
     throw std::invalid_argument("scale coefficient must be positive");
   }
   radius_ *= k;
