@@ -1,7 +1,7 @@
 #include "circle.hpp"
 #include <stdexcept>
 
-static constexpr double PI = 3.14159265358979323846;
+const double PI = 3.14159265358979323846;
 
 aleshin::Circle::Circle(const point_t center, const double radius):
   center_(center),
