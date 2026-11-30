@@ -8,24 +8,24 @@
 #include "../common/square.hpp"
 #include "../common/circle.hpp"
 
-static constexpr int EXIT_CODE_OK = 0;
-static constexpr int EXIT_CODE_ERROR = 1;
+const int EXIT_CODE_OK = 0;
+const int EXIT_CODE_ERROR = 1;
 
-static constexpr std::size_t SHAPES_COUNT = 5;
+const std::size_t SHAPES_COUNT = 5;
 
-static constexpr double RECTANGLE_WIDTH = 4.0;
-static constexpr double RECTANGLE_HEIGHT = 2.0;
-static constexpr double CORNERS_LEFT = -3.0;
-static constexpr double CORNERS_BOTTOM = -1.0;
-static constexpr double CORNERS_RIGHT = -1.0;
-static constexpr double CORNERS_TOP = 3.0;
-static constexpr double SQUARE_CENTER = 5.0;
-static constexpr double SQUARE_SIDE = 2.0;
-static constexpr double CIRCLE_CENTER = -4.0;
-static constexpr double CIRCLE_RADIUS = 1.5;
-static constexpr double SMALL_CIRCLE_X = 2.0;
-static constexpr double SMALL_CIRCLE_Y = -3.0;
-static constexpr double SMALL_CIRCLE_RADIUS = 1.0;
+const double RECTANGLE_WIDTH = 4.0;
+const double RECTANGLE_HEIGHT = 2.0;
+const double CORNERS_LEFT = -3.0;
+const double CORNERS_BOTTOM = -1.0;
+const double CORNERS_RIGHT = -1.0;
+const double CORNERS_TOP = 3.0;
+const double SQUARE_CENTER = 5.0;
+const double SQUARE_SIDE = 2.0;
+const double CIRCLE_CENTER = -4.0;
+const double CIRCLE_RADIUS = 1.5;
+const double SMALL_CIRCLE_X = 2.0;
+const double SMALL_CIRCLE_Y = -3.0;
+const double SMALL_CIRCLE_RADIUS = 1.0;
 
 static void printFrame(std::ostream & out, const aleshin::rectangle_t & r)
 {
