@@ -25,10 +25,10 @@ namespace braterskaia
     const rectangle_t frame = shape->getFrameRect();
     const double dx = frame.pos.x - point.x;
     const double dy = frame.pos.y - point.y;
-    
-    shape->move(-frame.pos.x, -frame.pos.y); 
-    shape->scale(k); 
-    shape->move(point.x + dx * k, point.y + dy * k); 
+
+    shape->move(-frame.pos.x, -frame.pos.y);
+    shape->scale(k);
+    shape->move(point.x + dx * k, point.y + dy * k);
   }
 }
 
@@ -52,7 +52,7 @@ int main()
     shapes[0] = new Rectangle(RECT_W, RECT_H);
     shapes[1] = new Square({SQ_X, SQ_Y}, SQ_SIDE);
     shapes[2] = new Rubber({0.0, 0.0}, RUB_OUTER, RUB_INNER, {RUB_OFFSET, 0.0});
-    
+
     std::cout << "--- Before scaling ---\n";
     printReport(shapes, SHAPES_COUNT);
 

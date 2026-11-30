@@ -20,7 +20,7 @@ namespace braterskaia
     {
       throw std::invalid_argument("Error: radii must be positive");
     }
-    
+
     const double dist = std::sqrt(inner_offset_.x * inner_offset_.x + inner_offset_.y * inner_offset_.y);
     if (dist + inner_radius_ >= outer_radius_)
     {
