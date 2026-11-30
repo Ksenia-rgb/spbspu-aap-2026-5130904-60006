@@ -7,7 +7,6 @@ namespace chizhova
   {
     constexpr int kErrorCode = 1;
     constexpr int kSuccessCode = 0;
-
     std::size_t maxLength = 0;
     std::size_t currentLength = 0;
     bool isFirst = true;
@@ -19,14 +18,14 @@ namespace chizhova
     int thirdValue = 0;
     int state = 0;
     int currentValue = 0;
-
+    
     while (std::cin >> currentValue)
     {
       if (currentValue == 0)
       {
         break;
       }
-
+      
       if (isFirst)
       {
         previousValue = currentValue;
@@ -44,14 +43,14 @@ namespace chizhova
         {
           currentLength = 1;
         }
-
+        
         if (currentLength > maxLength)
         {
           maxLength = currentLength;
         }
         previousValue = currentValue;
       }
-
+      
       if (state == 0)
       {
         firstValue = currentValue;
@@ -73,19 +72,18 @@ namespace chizhova
         secondValue = thirdValue;
       }
     }
-
+    
     if (std::cin.fail())
     {
       std::cerr << "Unexpected input\n";
       return kErrorCode;
     }
-
+    
     std::cout << maxLength << "\n";
     std::cout << countGreaterLess << "\n";
     return kSuccessCode;
   }
 }
-
 int main()
 {
   return chizhova::run();
