@@ -4,8 +4,10 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace proskuryakov {
-  class Bubble: public Shape {
+namespace proskuryakov
+{
+  class Bubble: public Shape
+  {
   public:
     Bubble(const point_t& circle_center, double radius, const point_t& center);
 

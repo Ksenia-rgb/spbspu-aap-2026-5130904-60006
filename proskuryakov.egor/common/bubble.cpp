@@ -5,6 +5,7 @@
 namespace proskuryakov
 {
   const double pi = 3.14159265358979323846;
+  const double radius_to_diameter = 2.0;
 
   Bubble::Bubble(const point_t& circle_center, double radius, const point_t& center):
     center_(center),
@@ -35,7 +36,8 @@ namespace proskuryakov
 
   rectangle_t Bubble::getFrameRect() const
   {
-    return {2.0 * radius_, 2.0 * radius_, circle_center_};
+    const double diameter = radius_ * radius_to_diameter;
+    return {diameter, diameter, circle_center_};
   }
 
   void Bubble::move(const point_t& p)

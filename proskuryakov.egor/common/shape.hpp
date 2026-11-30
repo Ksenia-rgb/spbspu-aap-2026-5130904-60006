@@ -3,8 +3,10 @@
 
 #include "base-types.hpp"
 
-namespace proskuryakov {
-  class Shape {
+namespace proskuryakov
+{
+  class Shape
+  {
   public:
     virtual ~Shape() = default;
 
@@ -17,3 +19,4 @@ namespace proskuryakov {
 }
 
 #endif
+

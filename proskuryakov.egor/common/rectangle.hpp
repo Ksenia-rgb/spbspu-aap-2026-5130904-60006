@@ -4,8 +4,10 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace proskuryakov {
-  class Rectangle: public Shape {
+namespace proskuryakov
+{
+  class Rectangle: public Shape
+  {
   public:
     Rectangle(const point_t& center, double width, double height);
 

@@ -4,6 +4,8 @@
 
 namespace proskuryakov
 {
+  const double half = 0.5;
+
   Diamond::Diamond(const point_t& center, double horizontal_diagonal, double vertical_diagonal):
     center_(center),
     horizontal_(horizontal_diagonal),
@@ -17,7 +19,7 @@ namespace proskuryakov
 
   double Diamond::getArea() const
   {
-    return horizontal_ * vertical_ / 2.0;
+    return horizontal_ * vertical_ * half;
   }
 
   rectangle_t Diamond::getFrameRect() const

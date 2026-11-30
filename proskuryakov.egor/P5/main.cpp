@@ -12,6 +12,7 @@
 namespace proskuryakov
 {
   const int err_invalid_data = 1;
+  const double half = 0.5;
 
   void scaleShape(Shape& shape, const point_t& p, double k)
   {
@@ -41,19 +42,19 @@ namespace proskuryakov
       return {0.0, 0.0, {0.0, 0.0}};
     }
     rectangle_t frame = shapes[0]->getFrameRect();
-    double left = frame.pos.x - frame.width / 2.0;
-    double right = frame.pos.x + frame.width / 2.0;
-    double bottom = frame.pos.y - frame.height / 2.0;
-    double top = frame.pos.y + frame.height / 2.0;
+    double left = frame.pos.x - frame.width * half;
+    double right = frame.pos.x + frame.width * half;
+    double bottom = frame.pos.y - frame.height * half;
+    double top = frame.pos.y + frame.height * half;
     for (std::size_t i = 1; i < size; ++i)
     {
       frame = shapes[i]->getFrameRect();
-      left = std::min(left, frame.pos.x - frame.width / 2.0);
-      right = std::max(right, frame.pos.x + frame.width / 2.0);
-      bottom = std::min(bottom, frame.pos.y - frame.height / 2.0);
-      top = std::max(top, frame.pos.y + frame.height / 2.0);
+      left = std::min(left, frame.pos.x - frame.width * half);
+      right = std::max(right, frame.pos.x + frame.width * half);
+      bottom = std::min(bottom, frame.pos.y - frame.height * half);
+      top = std::max(top, frame.pos.y + frame.height * half);
     }
-    return {right - left, top - bottom, {(left + right) / 2.0, (bottom + top) / 2.0}};
+    return {right - left, top - bottom, {(left + right) * half, (bottom + top) * half}};
   }
 
   void printFrame(std::ostream& out, const rectangle_t& frame)
@@ -83,9 +84,19 @@ int main()
 {
   try
   {
-    proskuryakov::Rectangle rectangle({0.0, 0.0}, 4.0, 2.0);
-    proskuryakov::Diamond diamond({5.0, 5.0}, 6.0, 4.0);
-    proskuryakov::Bubble bubble({-3.0, 2.0}, 3.0, {-2.0, 3.0});
+    const proskuryakov::point_t rectangle_center = {0.0, 0.0};
+    const double rectangle_width = 4.0;
+    const double rectangle_height = 2.0;
+    const proskuryakov::point_t diamond_center = {5.0, 5.0};
+    const double diamond_horizontal = 6.0;
+    const double diamond_vertical = 4.0;
+    const proskuryakov::point_t bubble_circle_center = {-3.0, 2.0};
+    const double bubble_radius = 3.0;
+    const proskuryakov::point_t bubble_center = {-2.0, 3.0};
+
+    proskuryakov::Rectangle rectangle(rectangle_center, rectangle_width, rectangle_height);
+    proskuryakov::Diamond diamond(diamond_center, diamond_horizontal, diamond_vertical);
+    proskuryakov::Bubble bubble(bubble_circle_center, bubble_radius, bubble_center);
 
     const char* names[] = {"Rectangle", "Diamond", "Bubble"};
     proskuryakov::Shape* shapes[] = {&rectangle, &diamond, &bubble};

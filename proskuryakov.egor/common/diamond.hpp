@@ -4,8 +4,10 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace proskuryakov {
-  class Diamond: public Shape {
+namespace proskuryakov
+{
+  class Diamond: public Shape
+  {
   public:
     Diamond(const point_t& center, double horizontal_diagonal, double vertical_diagonal);
 
