@@ -3,8 +3,10 @@
 
 #include "./shape.hpp"
 
-namespace pershinov {
-  class Circle : public  Shape {
+namespace pershinov
+{
+  class Circle: public Shape
+  {
   public:
     Circle(double radius, point_t pos);
     double getArea() const noexcept override;
@@ -13,9 +15,8 @@ namespace pershinov {
     void move(double x, double y) noexcept override;
     void scale(double s) noexcept override;
   private:
-    double radius;
-    point_t pos;
+    double radius_;
+    point_t pos_;
   };
 }
-
-#endif //CIRCLE_HPP
+#endif

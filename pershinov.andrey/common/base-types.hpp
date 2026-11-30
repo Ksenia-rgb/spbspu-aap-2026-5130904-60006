@@ -1,7 +1,8 @@
 #ifndef BASE_TYPES_HPP
 #define BASE_TYPES_HPP
 
-namespace pershinov {
+namespace pershinov
+{
   class point_t
   {
   public:
@@ -17,4 +18,4 @@ namespace pershinov {
     point_t pos;
   };
 }
-#endif // BASE_TYPES_HPP
+#endif

@@ -1,31 +1,37 @@
  #include "./rectangle.hpp"
 
-namespace pershinov {
-  Rectangle::Rectangle(double width, double height, point_t pos) : rectangle_t{width, height, pos} {}
+namespace pershinov
+{
+  Rectangle::Rectangle(double width, double height, point_t pos):
+    rectangle_t{width, height, pos}
+  {}
 
-  double Rectangle::getArea() const noexcept {
+  double Rectangle::getArea() const noexcept
+  {
     return width * height;
   }
 
-  rectangle_t Rectangle::getFrameRect() const noexcept {
+  rectangle_t Rectangle::getFrameRect() const noexcept
+  {
     return {width, height, pos};
   }
 
-  void Rectangle::move(point_t a) noexcept {
+  void Rectangle::move(point_t a) noexcept
+  {
     pos = a;
   }
 
-  void Rectangle::move(double x, double y) noexcept {
+  void Rectangle::move(double x, double y) noexcept
+  {
     pos.x += x;
     pos.y += y;
   }
 
-  void Rectangle::scale(double s) noexcept {
+  void Rectangle::scale(double s) noexcept
+  {
     width *= s;
     height *= s;
   }
-
-
 }
 
 

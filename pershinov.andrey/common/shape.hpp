@@ -2,7 +2,8 @@
 #define SHAPE_HPP
 #include "./base-types.hpp"
 
-namespace pershinov {
+namespace pershinov
+{
   class Shape
   {
   public:
@@ -15,6 +16,5 @@ namespace pershinov {
   };
 }
 
-
-#endif // SHAPE_HPP
+#endif
 
