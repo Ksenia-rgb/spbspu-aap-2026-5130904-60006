@@ -3,20 +3,21 @@
 
 #include "shape.hpp"
 
-namespace aleshin {
-class Circle : public Shape {
-public:
-  Circle(point_t center, double radius);
-  double getArea() const override;
-  rectangle_t getFrameRect() const override;
-  void move(point_t p) override;
-  void move(double dx, double dy) override;
-  void scale(double k) override;
-
-private:
-  point_t center_;
-  double radius_;
-};
-} // namespace aleshin
+namespace aleshin
+{
+  class Circle: public Shape
+  {
+  public:
+    Circle(point_t center, double radius);
+    double getArea() const override;
+    rectangle_t getFrameRect() const override;
+    void move(point_t p) override;
+    void move(double dx, double dy) override;
+    void scale(double k) override;
+  private:
+    point_t center_;
+    double radius_;
+  };
+}
 
 #endif
