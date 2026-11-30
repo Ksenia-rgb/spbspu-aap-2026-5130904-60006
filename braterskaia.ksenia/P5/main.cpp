@@ -13,14 +13,14 @@ namespace braterskaia
     {
       const rectangle_t frame = shapes[i]->getFrameRect();
       std::cout << "Shape " << i + 1 << " Area: " << shapes[i]->getArea() << '\n';
-      std::cout << "  Frame: pos(" << frame.pos.x << ", " << frame.pos.y
-                << ") w=" << frame.width << " h=" << frame.height << '\n';
+      std::cout << "  Frame: pos(" << frame.pos.x << ", " << frame.pos.y <<
+        ") w=" << frame.width << " h=" << frame.height << '\n';
       total_area += shapes[i]->getArea();
     }
     std::cout << "Total Area: " << total_area << '\n';
   }
 
-  void scaleShapeAroundPoint(Shape * shape, const point_t & point, double k)
+  void scaleShapeAroundPoint(Shape* shape, const point_t& point, double k)
   {
     const rectangle_t frame = shape->getFrameRect();
     const double dx = frame.pos.x - point.x;
@@ -92,7 +92,7 @@ int main()
       delete shapes[i];
     }
   }
-  catch (const std::exception & e)
+  catch (const std::exception& e)
   {
     std::cerr << "Exception: " << e.what() << '\n';
     return 1;

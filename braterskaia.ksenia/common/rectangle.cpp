@@ -3,7 +3,7 @@
 
 namespace braterskaia
 {
-  Rectangle::Rectangle(const point_t & pos, double width, double height):
+  Rectangle::Rectangle(const point_t& pos, double width, double height):
     pos_(pos),
     width_(width),
     height_(height)
@@ -28,7 +28,7 @@ namespace braterskaia
     return {pos_, width_, height_};
   }
 
-  void Rectangle::move(const point_t & pos)
+  void Rectangle::move(const point_t& pos)
   {
     pos_ = pos;
   }

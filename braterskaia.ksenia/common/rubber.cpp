@@ -10,7 +10,7 @@ namespace braterskaia
     const double TWO = 2.0;
   }
 
-  Rubber::Rubber(const point_t & center, double outer_radius, double inner_radius, const point_t & inner_offset):
+  Rubber::Rubber(const point_t& center, double outer_radius, double inner_radius, const point_t& inner_offset):
     pos_(center),
     outer_radius_(outer_radius),
     inner_radius_(inner_radius),
@@ -39,7 +39,7 @@ namespace braterskaia
     return {outer_center, outer_radius_ * TWO, outer_radius_ * TWO};
   }
 
-  void Rubber::move(const point_t & pos)
+  void Rubber::move(const point_t& pos)
   {
     pos_ = pos;
   }

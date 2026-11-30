@@ -3,7 +3,7 @@
 
 namespace braterskaia
 {
-  Square::Square(const point_t & pos, double side):
+  Square::Square(const point_t& pos, double side):
     pos_(pos),
     side_(side)
   {
@@ -27,7 +27,7 @@ namespace braterskaia
     return {pos_, side_, side_};
   }
 
-  void Square::move(const point_t & pos)
+  void Square::move(const point_t& pos)
   {
     pos_ = pos;
   }
