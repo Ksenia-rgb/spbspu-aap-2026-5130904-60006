@@ -5,76 +5,76 @@ namespace chizhova
 {
   int run()
   {
-    constexpr int kErrorCode = 1;
-    constexpr int kSuccessCode = 0;
-    std::size_t maxLength = 0;
-    std::size_t currentLength = 0;
-    bool isFirst = true;
-    int previousValue = 0;
-    std::size_t countGreaterLess = 0;
-    int firstValue = 0;
-    int secondValue = 0;
-    int thirdValue = 0;
+    constexpr int k_error_code = 1;
+    constexpr int k_success_code = 0;
+    std::size_t max_length = 0;
+    std::size_t current_length = 0;
+    bool is_first = true;
+    int previous_value = 0;
+    std::size_t count_greater_less = 0;
+    int first_value = 0;
+    int second_value = 0;
+    int third_value = 0;
     int state = 0;
-    int currentValue = 0;
-    while (std::cin >> currentValue)
+    int current_value = 0;
+    while (std::cin >> current_value)
     {
-      if (currentValue == 0)
+      if (current_value == 0)
       {
         break;
       }
-      if (isFirst)
+      if (is_first)
       {
-        previousValue = currentValue;
-        currentLength = 1;
-        maxLength = 1;
-        isFirst = false;
+        previous_value = current_value;
+        current_length = 1;
+        max_length = 1;
+        is_first = false;
       }
       else
       {
-        if (currentValue >= previousValue)
+        if (current_value >= previous_value)
         {
-          ++currentLength;
+          ++current_length;
         }
         else
         {
-          currentLength = 1;
+          current_length = 1;
         }
-        if (currentLength > maxLength)
+        if (current_length > max_length)
         {
-          maxLength = currentLength;
+          max_length = current_length;
         }
-        previousValue = currentValue;
+        previous_value = current_value;
       }
       if (state == 0)
       {
-        firstValue = currentValue;
+        first_value = current_value;
         state = 1;
       }
       else if (state == 1)
       {
-        secondValue = currentValue;
+        second_value = current_value;
         state = 2;
       }
       else
       {
-        thirdValue = currentValue;
-        if (firstValue > secondValue && secondValue > thirdValue)
+        third_value = current_value;
+        if (first_value > second_value && second_value > third_value)
         {
-          ++countGreaterLess;
+          ++count_greater_less;
         }
-        firstValue = secondValue;
-        secondValue = thirdValue;
+        first_value = second_value;
+        second_value = third_value;
       }
     }
     if (std::cin.fail())
     {
       std::cerr << "Unexpected input\n";
-      return kErrorCode;
+      return k_error_code;
     }
-    std::cout << maxLength << "\n";
-    std::cout << countGreaterLess << "\n";
-    return kSuccessCode;
+    std::cout << max_length << "\n";
+    std::cout << count_greater_less << "\n";
+    return k_success_code;
   }
 }
 
