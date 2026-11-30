@@ -9,7 +9,7 @@
 
 using namespace sherbakov;
 
-сonst double half = 2.0;
+const double half = 2.0;
 const double rect_w = 4.0;
 const double rect_h = 2.0;
 const double ellipse_rx = 3.0;
@@ -33,7 +33,7 @@ rectangle_t getOverallFrameRect(Shape** shapes, size_t count)
 
     overall.width = max_x - min_x;
     overall.height = max_y - min_y;
-    overall.pos = {(min_x + max_x) / half, (min_y + max_y) / half};
+    overall.pos = point_t{(min_x + max_x) / half, (min_y + max_y) / half};
   }
   return overall;
 }
@@ -80,9 +80,9 @@ int main()
 
   try
   {
-    shapes[0] = new Rectangle(rect_w, rect_h, {zero, zero});
-    shapes[1] = new Ellipse(ellipse_rx, ellipse_ry, {ellipse_x, ellipse_y});
-    shapes[2] = new Triangle({zero, zero}, {tri_bx, zero}, {zero, tri_cy});
+    shapes[0] = new Rectangle(rect_w, rect_h, point_t{zero, zero});
+    shapes[1] = new Ellipse(ellipse_rx, ellipse_ry, point_t{ellipse_x, ellipse_y});
+    shapes[2] = new Triangle(point_t{zero, zero}, point_t{tri_bx, zero}, point_t{zero, tri_cy});
   }
   catch (const std::exception& e)
   {
