@@ -4,18 +4,22 @@
 aleshin::Rectangle::Rectangle(const point_t center, const double width, const double height):
   rect_{width, height, center}
 {
-  if (width <= 0.0 || height <= 0.0) {
+  if (width <= 0.0 || height <= 0.0)
+  {
     throw std::invalid_argument("rectangle sides must be positive");
   }
 }
 
-aleshin::Rectangle::Rectangle(const point_t leftBottom, const point_t rightTop):
-  rect_{rightTop.x - leftBottom.x, rightTop.y - leftBottom.y,
-    point_t{(leftBottom.x + rightTop.x) / 2, (leftBottom.y + rightTop.y) / 2}}
+aleshin::Rectangle::Rectangle(const point_t left_bottom, const point_t right_top):
+  rect_{0.0, 0.0, point_t{0.0, 0.0}}
 {
-  if (rect_.width <= 0.0 || rect_.height <= 0.0) {
+  const double width = right_top.x - left_bottom.x;
+  const double height = right_top.y - left_bottom.y;
+  if (width <= 0.0 || height <= 0.0)
+  {
     throw std::invalid_argument("invalid rectangle corners");
   }
+  rect_ = rectangle_t{width, height, point_t{left_bottom.x + width / 2, left_bottom.y + height / 2}};
 }
 
 double aleshin::Rectangle::getArea() const
@@ -41,7 +45,8 @@ void aleshin::Rectangle::move(const double dx, const double dy)
 
 void aleshin::Rectangle::scale(const double k)
 {
-  if (k <= 0.0) {
+  if (k <= 0.0)
+  {
     throw std::invalid_argument("scale coefficient must be positive");
   }
   rect_.width *= k;
