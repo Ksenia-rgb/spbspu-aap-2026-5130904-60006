@@ -13,31 +13,45 @@ static constexpr int EXIT_CODE_ERROR = 1;
 
 static constexpr std::size_t SHAPES_COUNT = 5;
 
+static constexpr double RECTANGLE_WIDTH = 4.0;
+static constexpr double RECTANGLE_HEIGHT = 2.0;
+static constexpr double CORNERS_LEFT = -3.0;
+static constexpr double CORNERS_BOTTOM = -1.0;
+static constexpr double CORNERS_RIGHT = -1.0;
+static constexpr double CORNERS_TOP = 3.0;
+static constexpr double SQUARE_CENTER = 5.0;
+static constexpr double SQUARE_SIDE = 2.0;
+static constexpr double CIRCLE_CENTER = -4.0;
+static constexpr double CIRCLE_RADIUS = 1.5;
+static constexpr double SMALL_CIRCLE_X = 2.0;
+static constexpr double SMALL_CIRCLE_Y = -3.0;
+static constexpr double SMALL_CIRCLE_RADIUS = 1.0;
+
 static void printFrame(std::ostream & out, const aleshin::rectangle_t & r)
 {
-  out << "[center: (" << r.pos.x << ", " << r.pos.y << "), width: "
-      << r.width << ", height: " << r.height << "]";
+  out << "[center: (" << r.pos.x << ", " << r.pos.y << ")";
+  out << ", width: " << r.width << ", height: " << r.height << "]";
 }
 
-static void printInfo(std::ostream & out, const char * const title,
-    const aleshin::Shape * const * const shapes, const std::size_t n,
-    const char * const * const names)
+static void printInfo(std::ostream & out, const char * const title, const aleshin::Shape * const * const shapes)
 {
   out << "=== " << title << " ===\n";
-  for (std::size_t i = 0; i < n; ++i) {
-    out << names[i] << ": area = " << shapes[i]->getArea() << ", frame = ";
+  for (std::size_t i = 0; i < SHAPES_COUNT; ++i)
+  {
+    out << "Shape " << i + 1 << ": area = " << shapes[i]->getArea() << ", frame = ";
     printFrame(out, shapes[i]->getFrameRect());
     out << "\n";
   }
-  out << "Total area: " << aleshin::getTotalArea(shapes, n) << "\n";
+  out << "Total area: " << aleshin::getTotalArea(shapes, SHAPES_COUNT) << "\n";
   out << "Total frame: ";
-  printFrame(out, aleshin::getTotalFrameRect(shapes, n));
+  printFrame(out, aleshin::getTotalFrameRect(shapes, SHAPES_COUNT));
   out << "\n";
 }
 
-static void deleteAll(aleshin::Shape * const * const shapes, const std::size_t n)
+static void deleteAll(aleshin::Shape * const * const shapes)
 {
-  for (std::size_t i = 0; i < n; ++i) {
+  for (std::size_t i = 0; i < SHAPES_COUNT; ++i)
+  {
     delete shapes[i];
   }
 }
@@ -47,41 +61,47 @@ int main()
   using namespace aleshin;
 
   Shape * shapes[SHAPES_COUNT] = {nullptr, nullptr, nullptr, nullptr, nullptr};
-  const char * const names[SHAPES_COUNT] = {
-    "Rectangle (center)", "Rectangle (corners)", "Square", "Circle", "Circle (2)"
-  };
 
-  try {
-    shapes[0] = new Rectangle(point_t{0.0, 0.0}, 4.0, 2.0);
-    shapes[1] = new Rectangle(point_t{-3.0, -1.0}, point_t{-1.0, 3.0});
-    shapes[2] = new Square(point_t{5.0, 5.0}, 2.0);
-    shapes[3] = new Circle(point_t{-4.0, -4.0}, 1.5);
-    shapes[4] = new Circle(point_t{2.0, -3.0}, 1.0);
-  } catch (const std::exception & e) {
+  try
+  {
+    shapes[0] = new Rectangle(point_t{0.0, 0.0}, RECTANGLE_WIDTH, RECTANGLE_HEIGHT);
+    shapes[1] = new Rectangle(point_t{CORNERS_LEFT, CORNERS_BOTTOM}, point_t{CORNERS_RIGHT, CORNERS_TOP});
+    shapes[2] = new Square(point_t{SQUARE_CENTER, SQUARE_CENTER}, SQUARE_SIDE);
+    shapes[3] = new Circle(point_t{CIRCLE_CENTER, CIRCLE_CENTER}, CIRCLE_RADIUS);
+    shapes[4] = new Circle(point_t{SMALL_CIRCLE_X, SMALL_CIRCLE_Y}, SMALL_CIRCLE_RADIUS);
+  }
+  catch (const std::exception & e)
+  {
     std::cerr << "Error: " << e.what() << "\n";
-    deleteAll(shapes, SHAPES_COUNT);
+    deleteAll(shapes);
     return EXIT_CODE_ERROR;
   }
 
   int result = EXIT_CODE_OK;
-  try {
-    printInfo(std::cout, "Before scaling", shapes, SHAPES_COUNT, names);
+  try
+  {
+    printInfo(std::cout, "Before scaling", shapes);
 
     point_t p{0.0, 0.0};
     double k = 0.0;
     std::cout << "Enter scale point (x y) and coefficient: ";
-    if (!(std::cin >> p.x >> p.y >> k)) {
+    if (!(std::cin >> p.x >> p.y >> k))
+    {
       std::cerr << "Error: invalid input\n";
       result = EXIT_CODE_ERROR;
-    } else {
-      scaleAll(shapes, SHAPES_COUNT, p, k);
-      printInfo(std::cout, "After scaling", shapes, SHAPES_COUNT, names);
     }
-  } catch (const std::exception & e) {
+    else
+    {
+      scaleAll(shapes, SHAPES_COUNT, p, k);
+      printInfo(std::cout, "After scaling", shapes);
+    }
+  }
+  catch (const std::exception & e)
+  {
     std::cerr << "Error: " << e.what() << "\n";
     result = EXIT_CODE_ERROR;
   }
 
-  deleteAll(shapes, SHAPES_COUNT);
+  deleteAll(shapes);
   return result;
 }
