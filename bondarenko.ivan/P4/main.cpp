@@ -4,7 +4,6 @@
 #include <cstdlib>
 #include <iostream>
 #include <limits>
-
 namespace bondarenko
 {
 const int FATAL_ERROR = 1;
