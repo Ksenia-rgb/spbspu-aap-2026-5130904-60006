@@ -10,14 +10,15 @@
 #include "../common/xquare.hpp"
 #include "../common/bubble.hpp"
 
-namespace batyushov {
+namespace batyushov
+{
   const int invalidInputCode = 1;
   const int internalErrorCode = 2;
 
   static void printFrame(const rectangle_t & frame)
   {
-    std::cout << "рамка: ширина=" << frame.width << " высота=" << frame.height
-        << " центр=(" << frame.pos.x << ", " << frame.pos.y << ")\n";
+    std::cout << "рамка: ширина=" << frame.width << " высота=" << frame.height << " центр=(" << frame.pos.x << ", "
+        << frame.pos.y << ")\n";
   }
 
   static rectangle_t getTotalFrame(const std::unique_ptr< Shape > * shapes, std::size_t count)
@@ -28,7 +29,8 @@ namespace batyushov {
     double right = frame.pos.x + frame.width * half;
     double bottom = frame.pos.y - frame.height * half;
     double top = frame.pos.y + frame.height * half;
-    for (std::size_t i = 1; i < count; ++i) {
+    for (std::size_t i = 1; i < count; ++i)
+    {
       frame = shapes[i]->getFrameRect();
       left = std::min(left, frame.pos.x - frame.width * half);
       right = std::max(right, frame.pos.x + frame.width * half);
@@ -41,27 +43,30 @@ namespace batyushov {
 
   static void printInfo(const std::unique_ptr< Shape > * shapes, const char * const * names, std::size_t count)
   {
-    double totalArea = 0.0;
-    for (std::size_t i = 0; i < count; ++i) {
+    double total_area = 0.0;
+    for (std::size_t i = 0; i < count; ++i)
+    {
       const double area = shapes[i]->getArea();
-      totalArea += area;
+      total_area += area;
       std::cout << names[i] << ": площадь=" << area << ", ";
       printFrame(shapes[i]->getFrameRect());
     }
-    std::cout << "суммарная площадь: " << totalArea << "\n";
+    std::cout << "суммарная площадь: " << total_area << "\n";
     std::cout << "общая ";
     printFrame(getTotalFrame(shapes, count));
   }
 
-  static void scaleAbout(const std::unique_ptr< Shape > * shapes, std::size_t count,
-      const point_t & scalePoint, double factor)
+  static void scaleAbout(
+      const std::unique_ptr< Shape > * shapes, std::size_t count, const point_t & scale_point, double factor)
   {
-    if (factor <= 0.0) {
+    if (factor <= 0.0)
+    {
       throw std::invalid_argument("коэффициент масштабирования должен быть положительным");
     }
-    for (std::size_t i = 0; i < count; ++i) {
+    for (std::size_t i = 0; i < count; ++i)
+    {
       const point_t before = shapes[i]->getFrameRect().pos;
-      shapes[i]->move(scalePoint);
+      shapes[i]->move(scale_point);
       const point_t after = shapes[i]->getFrameRect().pos;
       const double shiftX = before.x - after.x;
       const double shiftY = before.y - after.y;
@@ -87,11 +92,14 @@ int main()
   const point_t bubbleCircleCenter = {5.5, 5.0};
   const double bubbleRadius = 2.0;
 
-  try {
+  try
+  {
     shapes[0] = std::make_unique< Rectangle >(rectanglePos, rectangleWidth, rectangleHeight);
     shapes[1] = std::make_unique< Xquare >(xquarePos, xquareSide);
     shapes[2] = std::make_unique< Bubble >(bubblePos, bubbleCircleCenter, bubbleRadius);
-  } catch (const std::exception & error) {
+  }
+  catch (const std::exception & error)
+  {
     std::cerr << "Ошибка: " << error.what() << "\n";
     return internalErrorCode;
   }
@@ -99,17 +107,21 @@ int main()
   std::cout << "До масштабирования:\n";
   printInfo(shapes, names, shapeCount);
 
-  point_t scalePoint = {0.0, 0.0};
+  point_t scale_point = {0.0, 0.0};
   double factor = 0.0;
-  std::cin >> scalePoint.x >> scalePoint.y >> factor;
-  if (std::cin.fail()) {
+  std::cin >> scale_point.x >> scale_point.y >> factor;
+  if (std::cin.fail())
+  {
     std::cerr << "Ошибка: некорректный ввод\n";
     return invalidInputCode;
   }
 
-  try {
-    scaleAbout(shapes, shapeCount, scalePoint, factor);
-  } catch (const std::exception & error) {
+  try
+  {
+    scaleAbout(shapes, shapeCount, scale_point, factor);
+  }
+  catch (const std::exception & error)
+  {
     std::cerr << "Ошибка: " << error.what() << "\n";
     return invalidInputCode;
   }
