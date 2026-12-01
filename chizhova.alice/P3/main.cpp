@@ -36,7 +36,8 @@ namespace chizhova
     constexpr int max_sz = 100;
     int *dyn_mat = nullptr;
     int stat_mat[max_sz][max_sz];
-    auto get = [&](std::size_t r, std::size_t c) -> int& {
+    auto get = [&](std::size_t r, std::size_t c) -> int &
+    {
       return is_dyn ? dyn_mat[r * cols + c] : stat_mat[r][c];
     };
     if (is_dyn)
