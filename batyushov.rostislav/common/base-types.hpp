@@ -1,7 +1,7 @@
 #ifndef BASE_TYPES_HPP
 #define BASE_TYPES_HPP
 
-namespace batyushov { 
+namespace batyushov {
   struct point_t {
     double x;
     double y;

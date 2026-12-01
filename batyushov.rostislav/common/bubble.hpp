@@ -14,8 +14,8 @@ namespace batyushov {
     void scale(double factor) override;
 
   private:
-    point_t pos_;     
-    point_t offset_;  
+    point_t pos_;
+    point_t offset_;
     double radius_;
   };
 }
