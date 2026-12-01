@@ -3,19 +3,22 @@
 #include <cmath>
 #include <stdexcept>
 
-batyushov::Bubble::Bubble(const point_t & pos, const point_t & circleCenter, double radius):
+batyushov::Bubble::Bubble(const point_t & pos, const point_t & circle_center, double radius):
   pos_(pos),
-  offset_{circleCenter.x - pos.x, circleCenter.y - pos.y},
+  offset_{circle_center.x - pos.x, circle_center.y - pos.y},
   radius_(radius)
 {
-  if (radius <= 0.0) {
-    throw std::invalid_argument("Bubble: радиус должен быть положительным");
+  if (radius <= 0.0)
+  {
+    throw std::invalid_argument("радиус должен быть положительным");
   }
   const double distance = std::hypot(offset_.x, offset_.y);
-  if (distance <= 0.0) {
+  if (distance <= 0.0)
+  {
     throw std::invalid_argument("центр фигуры не должен совпадать с центром окружности");
   }
-  if (distance >= radius) {
+  if (distance >= radius)
+  {
     throw std::invalid_argument("центр фигуры должен лежать строго внутри круга");
   }
 }
@@ -46,7 +49,8 @@ void batyushov::Bubble::move(double dx, double dy)
 
 void batyushov::Bubble::scale(double factor)
 {
-  if (factor <= 0.0) {
+  if (factor <= 0.0)
+  {
     throw std::invalid_argument("коэффициент масштабирования должен быть положительным");
   }
   radius_ *= factor;

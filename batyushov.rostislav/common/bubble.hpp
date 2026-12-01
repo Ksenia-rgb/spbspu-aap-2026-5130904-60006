@@ -3,10 +3,12 @@
 
 #include "shape.hpp"
 
-namespace batyushov {
-  class Bubble: public Shape {
+namespace batyushov
+{
+  class Bubble: public Shape
+  {
   public:
-    Bubble(const point_t & pos, const point_t & circleCenter, double radius);
+    Bubble(const point_t & pos, const point_t & circle_center, double radius);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t & target) override;

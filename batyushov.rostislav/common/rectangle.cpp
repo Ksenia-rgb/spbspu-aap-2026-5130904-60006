@@ -7,7 +7,8 @@ batyushov::Rectangle::Rectangle(const point_t & pos, double width, double height
   width_(width),
   height_(height)
 {
-  if ((width <= 0.0) || (height <= 0.0)) {
+  if ((width <= 0.0) || (height <= 0.0))
+  {
     throw std::invalid_argument("ширина и высота должны быть положительными");
   }
 }
@@ -35,7 +36,8 @@ void batyushov::Rectangle::move(double dx, double dy)
 
 void batyushov::Rectangle::scale(double factor)
 {
-  if (factor <= 0.0) {
+  if (factor <= 0.0)
+  {
     throw std::invalid_argument("коэффициент масштабирования должен быть положительным");
   }
   width_ *= factor;

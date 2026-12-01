@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace batyushov {
-  class Xquare: public Shape {
+namespace batyushov
+{
+  class Xquare: public Shape
+  {
   public:
     Xquare(const point_t & pos, double side);
     double getArea() const override;
