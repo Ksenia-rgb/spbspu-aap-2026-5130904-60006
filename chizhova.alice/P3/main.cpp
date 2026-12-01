@@ -75,10 +75,10 @@ namespace chizhova
         ++valid_cols;
       }
     }
-    int min_sum = std::numeric_limits<int>::max();
+    int min_sum = std::numeric_limits< int >::max();
     bool found = false;
-    const std::ptrdiff_t start_d = -(static_cast<std::ptrdiff_t>(rows) - 1);
-    const std::ptrdiff_t end_d = static_cast<std::ptrdiff_t>(cols);
+    const std::ptrdiff_t start_d = -(static_cast< std::ptrdiff_t >(rows) - 1);
+    const std::ptrdiff_t end_d = static_cast< std::ptrdiff_t >(cols);
     for (std::ptrdiff_t d = start_d; d < end_d; ++d)
     {
       if (d == 0)
@@ -89,10 +89,10 @@ namespace chizhova
       bool has_el = false;
       for (std::size_t i = 0; i < rows; ++i)
       {
-        const std::ptrdiff_t j = static_cast<std::ptrdiff_t>(i) + d;
-        if (j >= 0 && j < static_cast<std::ptrdiff_t>(cols))
+        const std::ptrdiff_t j = static_cast< std::ptrdiff_t >(i) + d;
+        if (j >= 0 && j < static_cast< std::ptrdiff_t >(cols))
         {
-          sum += get(i, static_cast<std::size_t>(j));
+          sum += get(i, static_cast< std::size_t >(j));
           has_el = true;
         }
       }
