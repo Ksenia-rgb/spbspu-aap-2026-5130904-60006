@@ -17,8 +17,8 @@ namespace batyushov
 
   static void printFrame(const rectangle_t & frame)
   {
-    std::cout << "рамка: ширина=" << frame.width << " высота=" << frame.height << " центр=(" << frame.pos.x << ", "
-        << frame.pos.y << ")\n";
+    std::cout << "рамка: ширина=" << frame.width << " высота=" << frame.height;
+    std::cout << " центр=(" << frame.pos.x << ", " << frame.pos.y << ")\n";
   }
 
   static rectangle_t getTotalFrame(const std::unique_ptr< Shape > * shapes, std::size_t count)
