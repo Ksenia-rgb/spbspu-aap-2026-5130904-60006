@@ -7,103 +7,97 @@
 
 namespace zorin
 {
-  long long diagonalSum(const long long * a, int n, int m, int i, int j)
+  const size_t limit = 10000;
+  const int args_error = 1;
+  const int data_error = 2;
+
+  long long diagonalSum(const long long * a, size_t n, size_t m, size_t i, size_t j)
   {
     long long sum = 0;
-    while (i < n && j < m)
-    {
-      sum += a[static_cast< std::size_t >(i) * m + j];
+    while (i < n && j < m) {
+      sum += a[i * m + j];
       ++i;
       ++j;
     }
     return sum;
   }
 
-  long long minDiagonal(const long long * a, int n, int m)
+  long long minDiagonal(const long long * a, size_t n, size_t m)
   {
-    if (n == 0 || m == 0 || (n == 1 && m == 1))
-    {
+    if (n == 0 || m == 0 || (n == 1 && m == 1)) {
       return 0;
     }
     long long best = std::numeric_limits< long long >::max();
-    for (int j = 1; j < m; ++j)
-    {
+    for (size_t j = 1; j < m; ++j) {
       best = std::min(best, diagonalSum(a, n, m, 0, j));
     }
-    for (int i = 1; i < n; ++i)
-    {
+    for (size_t i = 1; i < n; ++i) {
       best = std::min(best, diagonalSum(a, n, m, i, 0));
     }
     return best;
   }
 
-  void spiral(long long * a, int n, int m)
+  void spiral(long long * a, size_t n, size_t m)
   {
     long long step = 1;
-    int top = 0;
-    int left = 0;
-    int bottom = n;
-    int right = m;
-    while (top < bottom && left < right)
-    {
-      for (int j = left; j < right; ++j)
-      {
-        a[static_cast< std::size_t >(top) * m + j] -= step++;
+    size_t top = 0;
+    size_t left = 0;
+    size_t bottom = n;
+    size_t right = m;
+    while (top < bottom && left < right) {
+      for (size_t j = left; j < right; ++j) {
+        a[top * m + j] -= step++;
       }
       ++top;
       --right;
-      for (int i = top; i < bottom; ++i)
-      {
-        a[static_cast< std::size_t >(i) * m + right] -= step++;
+      for (size_t i = top; i < bottom; ++i) {
+        a[i * m + right] -= step++;
       }
-      if (top < bottom && left < right)
-      {
+      if (top < bottom && left < right) {
         --bottom;
-        for (int j = right; j > left; --j)
-        {
-          a[static_cast< std::size_t >(bottom) * m + j - 1] -= step++;
+        for (size_t j = right; j > left; --j) {
+          a[bottom * m + j - 1] -= step++;
         }
-        for (int i = bottom; i > top; --i)
-        {
-          a[static_cast< std::size_t >(i - 1) * m + left] -= step++;
+        for (size_t i = bottom; i > top; --i) {
+          a[(i - 1) * m + left] -= step++;
         }
       }
       ++left;
     }
   }
 
-  int run(std::istream & in, const char * path, long long * a, int n, int m, std::size_t size)
+  int run(std::istream & in, const char * path, long long * a, size_t n, size_t m)
   {
-    for (std::size_t i = 0; i < size; ++i)
-    {
+    const size_t size = n * m;
+    for (size_t i = 0; i < size; ++i) {
       int value = 0;
-      if (!(in >> value))
-      {
+      if (!(in >> value)) {
         std::cerr << "Invalid matrix elements\n";
-        return 2;
+        return data_error;
       }
       a[i] = value;
     }
     in >> std::ws;
-    if (!in.eof() || in.bad())
-    {
+    if (!in.eof() || in.bad()) {
       std::cerr << "Unexpected data after the matrix\n";
-      return 2;
+      return data_error;
     }
     std::ofstream out(path);
+    if (!out) {
+      std::cerr << "Cannot open output file\n";
+      return data_error;
+    }
     out << minDiagonal(a, n, m) << '\n';
     spiral(a, n, m);
     out << n << ' ' << m;
-    for (std::size_t i = 0; i < size; ++i)
-    {
+    for (size_t i = 0; i < size; ++i) {
       out << ' ' << a[i];
     }
     out << '\n';
     out.close();
-    if (!out)
-    {
+    if (!out) {
       std::cerr << "Cannot write output file\n";
-      return 2;
+      return data_error;
     }
     return 0;
   }
@@ -111,46 +105,41 @@ namespace zorin
 
 int main(int argc, char ** argv)
 {
-  if (argc != 4 || (std::strcmp(argv[1], "1") != 0 && std::strcmp(argv[1], "2") != 0))
-  {
+  if (argc != 4 || (std::strcmp(argv[1], "1") != 0 && std::strcmp(argv[1], "2") != 0)) {
     std::cerr << "Usage: lab 1|2 input output\n";
-    return 1;
+    return zorin::args_error;
   }
-
   std::ifstream in(argv[2]);
-  int n = 0;
-  int m = 0;
-  const std::size_t limit = 10000;
-  const bool fixed = argv[1][0] == '1';
-  const auto maxSize = std::numeric_limits< std::size_t >::max() / sizeof(long long);
-  if (!(in >> n >> m) || n < 0 || m < 0 || (m > 0 && static_cast< std::size_t >(n) > maxSize / m))
-  {
+  int rows = 0;
+  int cols = 0;
+  if (!(in >> rows >> cols) || rows < 0 || cols < 0) {
     std::cerr << "Invalid matrix size or input file\n";
-    return 2;
+    return zorin::data_error;
   }
-  const auto size = static_cast< std::size_t >(n) * m;
-  if (fixed)
-  {
-    if (size > limit)
-    {
+  const size_t n = static_cast< size_t >(rows);
+  const size_t m = static_cast< size_t >(cols);
+  const size_t max_size = std::numeric_limits< size_t >::max() / sizeof(long long);
+  if (m != 0 && n > max_size / m) {
+    std::cerr << "Matrix size overflow\n";
+    return zorin::data_error;
+  }
+  const size_t size = n * m;
+  if (argv[1][0] == '1') {
+    if (size > zorin::limit) {
       std::cerr << "Matrix exceeds the fixed array capacity\n";
-      return 2;
+      return zorin::data_error;
     }
-    long long a[limit];
-    return zorin::run(in, argv[3], a, n, m, size);
+    long long a[zorin::limit];
+    return zorin::run(in, argv[3], a, n, m);
   }
-
   long long * a = nullptr;
-  try
-  {
+  try {
     a = new long long[size];
-  }
-  catch (...)
-  {
+  } catch (...) {
     std::cerr << "Cannot allocate the matrix\n";
-    return 2;
+    return zorin::data_error;
   }
-  const int result = zorin::run(in, argv[3], a, n, m, size);
+  const int result = zorin::run(in, argv[3], a, n, m);
   delete[] a;
   return result;
 }
