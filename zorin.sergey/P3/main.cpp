@@ -5,8 +5,7 @@
 #include <iostream>
 #include <limits>
 
-namespace zorin
-{
+namespace zorin {
   const size_t limit = 10000;
   const int args_error = 1;
   const int data_error = 2;
