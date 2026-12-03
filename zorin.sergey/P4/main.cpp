@@ -3,13 +3,14 @@
 #include <iostream>
 #include <limits>
 
-namespace zorin
-{
+namespace zorin {
   constexpr unsigned int charCount = std::numeric_limits< unsigned char >::max() + 1u;
+  constexpr int alphabetSize = 26;
+  constexpr size_t initialCapacity = 32;
 
   char * missingLetters(const char * src, char * out) noexcept
   {
-    bool seen[26] = {};
+    bool seen[alphabetSize] = {};
     for (; *src; ++src) {
       const int ch = std::tolower(static_cast< unsigned char >(*src));
       if (ch >= 'a' && ch <= 'z') {
@@ -17,7 +18,7 @@ namespace zorin
       }
     }
     char * pos = out;
-    for (int i = 0; i < 26; ++i) {
+    for (int i = 0; i < alphabetSize; ++i) {
       if (!seen[i]) {
         *pos++ = static_cast< char >('a' + i);
       }
@@ -48,7 +49,7 @@ namespace zorin
 
   char * readLine(std::istream & in)
   {
-    size_t capacity = 32;
+    size_t capacity = initialCapacity;
     size_t size = 0;
     char * line = new char[capacity];
     try {
@@ -61,7 +62,7 @@ namespace zorin
             return nullptr;
           }
           capacity *= 2;
-          char * bigger = new char[capacity];
+          char * const bigger = new char[capacity];
           for (size_t i = 0; i < size; ++i) {
             bigger[i] = line[i];
           }
