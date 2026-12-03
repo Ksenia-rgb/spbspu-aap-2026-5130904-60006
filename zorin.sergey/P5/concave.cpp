@@ -3,10 +3,8 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace zorin
-{
-  namespace
-  {
+namespace zorin {
+  namespace {
     const size_t count = 4;
 
     double cross(const point_t & a, const point_t & b, const point_t & c)

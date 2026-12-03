@@ -7,8 +7,7 @@
 #include "rubber.hpp"
 #include "concave.hpp"
 
-namespace zorin
-{
+namespace zorin {
   void printFrame(const rectangle_t & r)
   {
     std::cout << r.pos.x << ' ' << r.pos.y << ' ' << r.width << ' ' << r.height << '\n';
@@ -60,7 +59,9 @@ int main()
 {
   try {
     zorin::Rectangle rect({0, 0}, 4, 2);
-    zorin::Rubber rubber({5, 0}, 3, {6, 0}, 1);
+    const double outerX = 5;
+    const double innerX = 6;
+    zorin::Rubber rubber({outerX, 0}, 3, {innerX, 0}, 1);
     zorin::Concave concave({0, 0}, {4, 0}, {1, 1}, {0, 4});
     zorin::Shape * shapes[] = {&rect, &rubber, &concave};
     const size_t n = sizeof(shapes) / sizeof(shapes[0]);

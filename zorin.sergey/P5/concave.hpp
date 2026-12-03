@@ -1,13 +1,11 @@
-#ifndef ZORIN_CONCAVE_HPP
-#define ZORIN_CONCAVE_HPP
+#ifndef CONCAVE_HPP
+#define CONCAVE_HPP
 
 #include <cstddef>
 #include "shape.hpp"
 
-namespace zorin
-{
-  class Concave: public Shape
-  {
+namespace zorin {
+  class Concave: public Shape {
   public:
     Concave(const point_t & a, const point_t & b, const point_t & c, const point_t & d);
     double getArea() const override;

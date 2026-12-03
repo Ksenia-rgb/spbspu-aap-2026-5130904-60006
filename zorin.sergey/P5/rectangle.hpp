@@ -1,12 +1,10 @@
-#ifndef ZORIN_RECTANGLE_HPP
-#define ZORIN_RECTANGLE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
-namespace zorin
-{
-  class Rectangle: public Shape
-  {
+namespace zorin {
+  class Rectangle: public Shape {
   public:
     Rectangle(const point_t & p, double w, double h);
     double getArea() const override;

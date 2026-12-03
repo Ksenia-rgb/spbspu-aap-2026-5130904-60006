@@ -1,12 +1,10 @@
-#ifndef ZORIN_RUBBER_HPP
-#define ZORIN_RUBBER_HPP
+#ifndef RUBBER_HPP
+#define RUBBER_HPP
 
 #include "shape.hpp"
 
-namespace zorin
-{
-  class Rubber: public Shape
-  {
+namespace zorin {
+  class Rubber: public Shape {
   public:
     Rubber(const point_t & outer, double r, const point_t & inner, double s);
     double getArea() const override;

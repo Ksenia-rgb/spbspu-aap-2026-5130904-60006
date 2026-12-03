@@ -1,12 +1,10 @@
-#ifndef ZORIN_SHAPE_HPP
-#define ZORIN_SHAPE_HPP
+#ifndef SHAPE_HPP
+#define SHAPE_HPP
 
 #include "base-types.hpp"
 
-namespace zorin
-{
-  class Shape
-  {
+namespace zorin {
+  class Shape {
   public:
     virtual ~Shape() = default;
     virtual double getArea() const = 0;
