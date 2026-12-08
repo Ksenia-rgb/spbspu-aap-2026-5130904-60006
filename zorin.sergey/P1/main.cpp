@@ -2,8 +2,7 @@
 #include <cstddef>
 #include <limits>
 
-namespace zorin
-{
+namespace zorin {
   constexpr size_t min_size_for_grt_lss = 2;
   constexpr size_t min_size_for_div_rem = 2;
   constexpr int err_invalid_input = 1;
