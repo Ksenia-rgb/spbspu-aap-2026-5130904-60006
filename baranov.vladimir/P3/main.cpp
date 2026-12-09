@@ -8,6 +8,8 @@ namespace baranov {
   const int argument_error = 1;
   const int processing_error = 2;
   const std::size_t fixed_capacity = 10000;
+  const char fixed_mode = '1';
+  const char dynamic_mode = '2';
 
   bool readMatrix(std::istream& input, int* matrix, std::size_t count);
   long long calculateDiagonalSum(
@@ -15,6 +17,10 @@ namespace baranov {
   bool isLocalMax(const int* matrix, std::size_t cols, std::size_t row, std::size_t col);
   std::size_t countLocalMax(const int* matrix, std::size_t rows, std::size_t cols);
   long long findMaxDiagonalSum(const int* matrix, std::size_t rows, std::size_t cols);
+  void processMatrix(std::istream& input, int* matrix, std::size_t rows, std::size_t cols,
+      std::size_t& local_maxima, long long& diagonal_sum);
+  void processFixedMatrix(std::istream& input, std::size_t rows, std::size_t cols,
+      std::size_t& local_maxima, long long& diagonal_sum);
 }
 
 bool baranov::readMatrix(std::istream& input, int* matrix, std::size_t count)
@@ -106,6 +112,23 @@ long long baranov::findMaxDiagonalSum(const int* matrix, std::size_t rows, std::
   return maximum;
 }
 
+void baranov::processMatrix(std::istream& input, int* matrix, std::size_t rows, std::size_t cols,
+    std::size_t& local_maxima, long long& diagonal_sum)
+{
+  if (!readMatrix(input, matrix, rows * cols)) {
+    throw std::invalid_argument("Invalid matrix elements");
+  }
+  local_maxima = countLocalMax(matrix, rows, cols);
+  diagonal_sum = findMaxDiagonalSum(matrix, rows, cols);
+}
+
+void baranov::processFixedMatrix(
+    std::istream& input, std::size_t rows, std::size_t cols, std::size_t& local_maxima, long long& diagonal_sum)
+{
+  int matrix[fixed_capacity]{};
+  processMatrix(input, matrix, rows, cols, local_maxima, diagonal_sum);
+}
+
 int main(int argc, char** argv)
 {
   const int expected_arguments = 4;
@@ -118,7 +141,7 @@ int main(int argc, char** argv)
     return baranov::argument_error;
   }
   const char mode = argv[1][0];
-  if ((mode != '1') && (mode != '2')) {
+  if ((mode != baranov::fixed_mode) && (mode != baranov::dynamic_mode)) {
     std::cerr << "Storage mode must be 1 or 2\n";
     return baranov::argument_error;
   }
@@ -142,34 +165,27 @@ int main(int argc, char** argv)
     return baranov::processing_error;
   }
   const std::size_t count = rows * cols;
-  if ((mode == '1') && (count > baranov::fixed_capacity)) {
+  if ((mode == baranov::fixed_mode) && (count > baranov::fixed_capacity)) {
     std::cerr << "Fixed array is too small\n";
     return baranov::processing_error;
   }
-  int fixed_matrix[baranov::fixed_capacity]{};
-  int* matrix = fixed_matrix;
+  int* matrix = nullptr;
   std::size_t local_maxima = 0;
   long long diagonal_sum = 0;
 
   try {
-    if (mode == '2') {
+    if (mode == baranov::fixed_mode) {
+      baranov::processFixedMatrix(input, rows, cols, local_maxima, diagonal_sum);
+    } else {
       matrix = new int[count];
+      baranov::processMatrix(input, matrix, rows, cols, local_maxima, diagonal_sum);
     }
-    if (!baranov::readMatrix(input, matrix, count)) {
-      throw std::invalid_argument("Invalid matrix elements");
-    }
-    local_maxima = baranov::countLocalMax(matrix, rows, cols);
-    diagonal_sum = baranov::findMaxDiagonalSum(matrix, rows, cols);
   } catch (...) {
-    if (matrix != fixed_matrix) {
-      delete[] matrix;
-    }
+    delete[] matrix;
     std::cerr << "Input, memory allocation or calculation error\n";
     return baranov::processing_error;
   }
-  if (matrix != fixed_matrix) {
-    delete[] matrix;
-  }
+  delete[] matrix;
   input.close();
   std::ofstream output(argv[3]);
   if (!output) {
