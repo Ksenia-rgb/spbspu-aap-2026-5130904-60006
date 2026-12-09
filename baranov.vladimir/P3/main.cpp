@@ -17,10 +17,10 @@ namespace baranov {
   bool isLocalMax(const int* matrix, std::size_t cols, std::size_t row, std::size_t col);
   std::size_t countLocalMax(const int* matrix, std::size_t rows, std::size_t cols);
   long long findMaxDiagonalSum(const int* matrix, std::size_t rows, std::size_t cols);
-  void processMatrix(std::istream& input, int* matrix, std::size_t rows, std::size_t cols,
-      std::size_t& local_maxima, long long& diagonal_sum);
-  void processFixedMatrix(std::istream& input, std::size_t rows, std::size_t cols,
-      std::size_t& local_maxima, long long& diagonal_sum);
+  void processMatrix(std::istream& input, int* matrix, std::size_t rows, std::size_t cols, std::size_t& local_maxima,
+      long long& diagonal_sum);
+  void processFixedMatrix(
+      std::istream& input, std::size_t rows, std::size_t cols, std::size_t& local_maxima, long long& diagonal_sum);
 }
 
 bool baranov::readMatrix(std::istream& input, int* matrix, std::size_t count)
