@@ -146,7 +146,8 @@ int main(int argc, char** argv)
   const std::size_t rowCount = static_cast< std::size_t >(rows);
   const std::size_t colCount = static_cast< std::size_t >(cols);
   const std::size_t total = rowCount * colCount;
-
+  const size_t srows = static_cast<size_t>(rows);
+  const size_t scols = static_cast<size_t>(cols);
   if (mode_num == repina::modeStatic) {
     int data[repina::maxElements] = {};
     double res[repina::maxElements] = {};
