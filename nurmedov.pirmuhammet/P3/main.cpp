@@ -16,8 +16,8 @@ namespace nurmedov
     if (rows == 0 || cols == 0) {
       return 0;
     }
-    std::size_t bestColumn = 0;
-    std::size_t bestLength = 0;
+    std::size_t best_column = 0;
+    std::size_t best_length = 0;
     for (std::size_t c = 0; c < cols; ++c) {
       std::size_t current = 1;
       std::size_t longest = 1;
@@ -31,12 +31,12 @@ namespace nurmedov
           longest = current;
         }
       }
-      if (longest > bestLength) {
-        bestLength = longest;
-        bestColumn = c + 1;
+      if (longest > best_length) {
+        best_length = longest;
+        best_column = c + 1;
       }
     }
-    return bestColumn;
+    return best_column;
   }
 
   // [LFT-BOT-CNT]: start at bottom-left, go counter-clockwise,
@@ -98,7 +98,7 @@ namespace nurmedov
     output << '\n';
   }
 
-  int process(int* data, std::size_t rows, std::size_t cols, std::ifstream& input, const char* outName)
+  int process(int* data, std::size_t rows, std::size_t cols, std::ifstream& input, const char* out_name)
   {
     if (!readMatrix(input, data, rows * cols)) {
       std::cerr << "Input file does not contain a correct matrix\n";
@@ -108,7 +108,7 @@ namespace nurmedov
     const std::size_t column = numColLsr(data, rows, cols);
     addSpiral(data, rows, cols);
 
-    std::ofstream output(outName);
+    std::ofstream output(out_name);
     if (!output) {
       std::cerr << "Cannot open output file\n";
       return 2;
@@ -118,9 +118,9 @@ namespace nurmedov
     return 0;
   }
 
-  int run(bool fixed, const char* inName, const char* outName)
+  int run(bool fixed, const char* in_name, const char* out_name)
   {
-    std::ifstream input(inName);
+    std::ifstream input(in_name);
     if (!input) {
       std::cerr << "Cannot open input file\n";
       return 2;
@@ -145,7 +145,7 @@ namespace nurmedov
         return 2;
       }
       int data[fixed_capacity] = {};
-      return process(data, r, c, input, outName);
+      return process(data, r, c, input, out_name);
     }
 
     int* data = nullptr;
@@ -155,7 +155,7 @@ namespace nurmedov
       std::cerr << "Not enough memory\n";
       return 2;
     }
-    const int code = process(data, r, c, input, outName);
+    const int code = process(data, r, c, input, out_name);
     delete[] data;
     return code;
   }
