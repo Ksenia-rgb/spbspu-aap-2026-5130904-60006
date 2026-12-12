@@ -6,7 +6,7 @@ podvalnyj::CompositeShape::~CompositeShape()
   clear();
 }
 
-podvalnyj::CompositeShape::CompositeShape(const CompositeShape & other):
+podvalnyj::CompositeShape::CompositeShape(const CompositeShape &other):
   shapes_(other.empty() ? nullptr : new Shape *[other.size_])
 {
   try
@@ -23,12 +23,12 @@ podvalnyj::CompositeShape::CompositeShape(const CompositeShape & other):
   }
 }
 
-podvalnyj::CompositeShape::CompositeShape(CompositeShape && other) noexcept
+podvalnyj::CompositeShape::CompositeShape(CompositeShape &&other) noexcept
 {
   swap(other);
 }
 
-podvalnyj::CompositeShape & podvalnyj::CompositeShape::operator=(const CompositeShape & other)
+podvalnyj::CompositeShape &podvalnyj::CompositeShape::operator=(const CompositeShape &other)
 {
   if (this != &other)
   {
@@ -38,7 +38,7 @@ podvalnyj::CompositeShape & podvalnyj::CompositeShape::operator=(const Composite
   return *this;
 }
 
-podvalnyj::CompositeShape & podvalnyj::CompositeShape::operator=(CompositeShape && other) noexcept
+podvalnyj::CompositeShape &podvalnyj::CompositeShape::operator=(CompositeShape &&other) noexcept
 {
   if (this != &other)
   {
@@ -48,24 +48,24 @@ podvalnyj::CompositeShape & podvalnyj::CompositeShape::operator=(CompositeShape 
   return *this;
 }
 
-void podvalnyj::CompositeShape::preappend(const Shape & shape)
+void podvalnyj::CompositeShape::preappend(const Shape &shape)
 {
   add(0, shape);
 }
 
-void podvalnyj::CompositeShape::append(const Shape & shape)
+void podvalnyj::CompositeShape::append(const Shape &shape)
 {
   add(size_, shape);
 }
 
-void podvalnyj::CompositeShape::add(std::size_t index, const Shape & shape)
+void podvalnyj::CompositeShape::add(std::size_t index, const Shape &shape)
 {
   if (index > size_)
   {
     throw std::out_of_range("Invalid insertion index");
   }
 
-  Shape ** const expanded = new Shape *[size_ + 1];
+  Shape **const expanded = new Shape *[size_ + 1];
   try
   {
     expanded[index] = shape.clone();
@@ -125,44 +125,44 @@ void podvalnyj::CompositeShape::clear() noexcept
   size_ = 0;
 }
 
-podvalnyj::Shape & podvalnyj::CompositeShape::first()
+podvalnyj::Shape &podvalnyj::CompositeShape::first()
 {
   return at(0);
 }
 
-const podvalnyj::Shape & podvalnyj::CompositeShape::first() const
+const podvalnyj::Shape &podvalnyj::CompositeShape::first() const
 {
   return at(0);
 }
 
-podvalnyj::Shape & podvalnyj::CompositeShape::last()
+podvalnyj::Shape &podvalnyj::CompositeShape::last()
 {
   return get(lastIndex());
 }
 
-const podvalnyj::Shape & podvalnyj::CompositeShape::last() const
+const podvalnyj::Shape &podvalnyj::CompositeShape::last() const
 {
   return get(lastIndex());
 }
 
-podvalnyj::Shape & podvalnyj::CompositeShape::at(std::size_t index)
+podvalnyj::Shape &podvalnyj::CompositeShape::at(std::size_t index)
 {
   checkIndex(index);
   return get(index);
 }
 
-const podvalnyj::Shape & podvalnyj::CompositeShape::at(std::size_t index) const
+const podvalnyj::Shape &podvalnyj::CompositeShape::at(std::size_t index) const
 {
   checkIndex(index);
   return get(index);
 }
 
-podvalnyj::Shape & podvalnyj::CompositeShape::get(std::size_t index) noexcept
+podvalnyj::Shape &podvalnyj::CompositeShape::get(std::size_t index) noexcept
 {
   return *shapes_[index];
 }
 
-const podvalnyj::Shape & podvalnyj::CompositeShape::get(std::size_t index) const noexcept
+const podvalnyj::Shape &podvalnyj::CompositeShape::get(std::size_t index) const noexcept
 {
   return *shapes_[index];
 }
@@ -177,9 +177,9 @@ bool podvalnyj::CompositeShape::empty() const noexcept
   return size_ == 0;
 }
 
-void podvalnyj::CompositeShape::swap(CompositeShape & other) noexcept
+void podvalnyj::CompositeShape::swap(CompositeShape &other) noexcept
 {
-  Shape ** const shapes = shapes_;
+  Shape **const shapes = shapes_;
   const std::size_t size = size_;
   shapes_ = other.shapes_;
   size_ = other.size_;
