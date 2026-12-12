@@ -153,7 +153,7 @@ namespace nurmedov {
     delete[] data;
     return code;
   }
-} // namespace nurmedov
+}
 
 int main(int argc, char *argv[])
 {
