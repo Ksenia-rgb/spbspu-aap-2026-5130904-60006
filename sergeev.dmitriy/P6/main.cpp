@@ -4,7 +4,7 @@
 #include "../common/shape-operations.hpp"
 #include "../common/demo.hpp"
 
-#include "composite-shape.hpp"
+#include "../common/composite-shape.hpp"
 
 int main()
 {
