@@ -60,16 +60,20 @@ void sergeev::printShapes(std::ostream &out, const Shape *const *shapes, size_t 
     const double bottom = frame.pos.y - frame.height * half;
     const double top = frame.pos.y + frame.height * half;
 
-    if (left < min_x) {
+    if (left < min_x)
+    {
       min_x = left;
     }
-    if (right > max_x) {
+    if (right > max_x)
+    {
       max_x = right;
     }
-    if (bottom < min_y) {
+    if (bottom < min_y)
+    {
       min_y = bottom;
     }
-    if (top > max_y) {
+    if (top > max_y)
+    {
       max_y = top;
     }
     out << "Shape " << i + 1 << " area: " << area << '\n';
