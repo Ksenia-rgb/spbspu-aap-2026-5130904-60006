@@ -3,138 +3,141 @@
 #include <iostream>
 
 namespace belova {
-constexpr std::size_t max_elements = 10000;
+  constexpr std::size_t max_elements = 10000;
 
-void transformSpiral(int *matrix, std::size_t rows, std::size_t cols) {
-  std::size_t top = 0;
-  std::size_t bottom = rows - 1;
-  std::size_t left = 0;
-  std::size_t right = cols - 1;
-  int decrement = 1;
+  void transformSpiral(int *matrix, std::size_t rows, std::size_t cols)
+  {
+    std::size_t top = 0;
+    std::size_t bottom = rows - 1;
+    std::size_t left = 0;
+    std::size_t right = cols - 1;
+    int decrement = 1;
 
-  while (top <= bottom && left <= right) {
-    for (std::size_t j = left; j <= right; ++j) {
-      matrix[top * cols + j] -= decrement++;
-    }
-    ++top;
-
-    for (std::size_t i = top; i <= bottom; ++i) {
-      matrix[i * cols + right] -= decrement++;
-    }
-
-    if (right == 0) {
-      break;
-    }
-    --right;
-
-    if (top <= bottom) {
-      for (std::size_t j = right + 1; j-- > left;) {
-        matrix[bottom * cols + j] -= decrement++;
+    while (top <= bottom && left <= right) {
+      for (std::size_t j = left; j <= right; ++j) {
+        matrix[top * cols + j] -= decrement++;
       }
-      --bottom;
-    }
+      ++top;
 
-    if (left <= right) {
-      for (std::size_t i = bottom + 1; i-- > top;) {
-        matrix[i * cols + left] -= decrement++;
+      for (std::size_t i = top; i <= bottom; ++i) {
+        matrix[i * cols + right] -= decrement++;
       }
-      ++left;
+
+      if (right == 0) {
+        break;
+      }
+      --right;
+
+      if (top <= bottom) {
+        for (std::size_t j = right + 1; j-- > left;) {
+          matrix[bottom * cols + j] -= decrement++;
+        }
+        --bottom;
+      }
+
+      if (left <= right) {
+        for (std::size_t i = bottom + 1; i-- > top;) {
+          matrix[i * cols + left] -= decrement++;
+        }
+        ++left;
+      }
     }
   }
-}
 
-bool run(std::istream &input, std::ostream &output, int mode) {
-  std::size_t rows = 0;
-  std::size_t cols = 0;
+  bool run(std::istream &input, std::ostream &output, int mode)
+  {
+    std::size_t rows = 0;
+    std::size_t cols = 0;
 
-  if (!(input >> rows >> cols)) {
-    return false;
-  }
-
-  if (rows == 0 && cols == 0) {
-    output << 0 << '\n';
-    output << "0 0\n";
-    return output.good();
-  }
-
-  if (rows == 0 || cols == 0 || rows > max_elements || cols > max_elements) {
-    return false;
-  }
-
-  if (rows > max_elements / cols) {
-    return false;
-  }
-
-  const std::size_t total = rows * cols;
-  int stack_matrix[max_elements] = {};
-  int *matrix = stack_matrix;
-
-  if (mode == 2) {
-    matrix = new int[total];
-  }
-
-  for (std::size_t i = 0; i < total; ++i) {
-    if (!(input >> matrix[i])) {
-      if (mode == 2) {
-        delete[] matrix;
-      }
+    if (!(input >> rows >> cols)) {
       return false;
     }
-  }
 
-  std::size_t count = 0;
+    if (rows == 0 && cols == 0) {
+      output << 0 << '\n';
+      output << "0 0\n";
+      return output.good();
+    }
 
-  for (std::size_t i = 0; i < rows; ++i) {
-    for (std::size_t j = 0; j < cols; ++j) {
-      const int value = matrix[i * cols + j];
-      bool min_in_row = true;
-      bool max_in_col = true;
+    if (rows == 0 || cols == 0 || rows > max_elements || cols > max_elements) {
+      return false;
+    }
 
-      for (std::size_t k = 0; k < cols; ++k) {
-        if (matrix[i * cols + k] < value) {
-          min_in_row = false;
-          break;
+    if (rows > max_elements / cols) {
+      return false;
+    }
+
+    const std::size_t total = rows * cols;
+    int stack_matrix[max_elements] = {};
+    int *matrix = stack_matrix;
+
+    if (mode == 2) {
+      matrix = new int[total];
+    }
+
+    for (std::size_t i = 0; i < total; ++i) {
+      if (!(input >> matrix[i])) {
+        if (mode == 2) {
+          delete[] matrix;
         }
-      }
-
-      for (std::size_t k = 0; k < rows; ++k) {
-        if (matrix[k * cols + j] > value) {
-          max_in_col = false;
-          break;
-        }
-      }
-
-      if (min_in_row && max_in_col) {
-        ++count;
+        return false;
       }
     }
-  }
 
-  output << count << '\n';
+    std::size_t count = 0;
 
-  transformSpiral(matrix, rows, cols);
+    for (std::size_t i = 0; i < rows; ++i) {
+      for (std::size_t j = 0; j < cols; ++j) {
+        const int value = matrix[i * cols + j];
+        bool min_in_row = true;
+        bool max_in_col = true;
 
-  output << rows << ' ' << cols << '\n';
+        for (std::size_t k = 0; k < cols; ++k) {
+          if (matrix[i * cols + k] < value) {
+            min_in_row = false;
+            break;
+          }
+        }
 
-  for (std::size_t i = 0; i < total; ++i) {
-    output << matrix[i];
+        for (std::size_t k = 0; k < rows; ++k) {
+          if (matrix[k * cols + j] > value) {
+            max_in_col = false;
+            break;
+          }
+        }
 
-    if ((i + 1) % cols == 0) {
-      output << '\n';
-    } else {
-      output << ' ';
+        if (min_in_row && max_in_col) {
+          ++count;
+        }
+      }
     }
+
+    output << count << '\n';
+
+    transformSpiral(matrix, rows, cols);
+
+    output << rows << ' ' << cols << '\n';
+
+    for (std::size_t i = 0; i < total; ++i) {
+      output << matrix[i];
+
+      if ((i + 1) % cols == 0) {
+        output << '\n';
+      } else {
+        output << ' ';
+      }
+    }
+
+    if (mode == 2) {
+      delete[] matrix;
+    }
+
+    return output.good();
   }
-
-  if (mode == 2) {
-    delete[] matrix;
-  }
-
-  return output.good();
-}
 }
 
-int main(int argc, char **argv) {
+int main(int argc, char **argv)
+{
   if (argc != 4) {
     std::cerr << "incorrect number of arguments\n";
     return 1;
