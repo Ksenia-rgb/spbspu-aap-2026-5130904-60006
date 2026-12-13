@@ -59,7 +59,7 @@ void sergeev::printShapes(std::ostream &out, const Shape *const *shapes, size_t 
     const double right = frame.pos.x + frame.width * half;
     const double bottom = frame.pos.y - frame.height * half;
     const double top = frame.pos.y + frame.height * half;
-  
+
     if (left < min_x){
       min_x = left;
     }
