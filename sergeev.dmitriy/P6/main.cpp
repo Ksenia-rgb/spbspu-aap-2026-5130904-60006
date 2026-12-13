@@ -10,7 +10,7 @@ int main()
 {
   try
   {
-    sergeev::DemoShapes demo;
+    const sergeev::DemoShapes demo;
     sergeev::CompositeShape composite;
     composite.append(demo.rect2);
     composite.preappend(demo.rect1);
@@ -20,7 +20,7 @@ int main()
     composite.append(demo.polygon_copy);
 
     const size_t count = composite.size();
-    sergeev::Shape **shapes = new sergeev::Shape *[count];
+    sergeev::Shape **const shapes = new sergeev::Shape *[count];
     for (size_t i = 0; i < count; ++i)
     {
       shapes[i] = &composite.get(i);
