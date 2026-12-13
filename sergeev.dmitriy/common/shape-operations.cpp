@@ -1,5 +1,4 @@
 #include "shape-operations.hpp"
-#include <algorithm>
 #include <iostream>
 #include <stdexcept>
 #include "geometry.hpp"
