@@ -1,9 +1,9 @@
 #include <cmath>
 #include <cstddef>
 #include <iostream>
-#include <shapes/ellipse.hpp>
-#include <shapes/polygon.hpp>
-#include <shapes/rectangle.hpp>
+#include "../common/shapes/ellipse.hpp"
+#include "../common/shapes/polygon.hpp"
+#include "../common/shapes/rectangle.hpp"
 #include "composite-shape.hpp"
 
 namespace zakirov
