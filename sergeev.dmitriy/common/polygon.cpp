@@ -187,4 +187,9 @@ namespace sergeev
     center.y /= centroidFactor * doubleArea;
     return center;
   }
+  sergeev::Shape *sergeev::Polygon::clone() const
+  {
+    return new Polygon(*this);
+  }
+
 }

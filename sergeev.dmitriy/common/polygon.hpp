@@ -27,6 +27,7 @@ namespace sergeev
     point_t pos_;
     double getSignedDoubleArea() const;
     point_t getCentroid() const;
+    Shape *clone() const override;
   };
 }
 
