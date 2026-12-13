@@ -1,6 +1,8 @@
 #include "shape-operations.hpp"
+
 #include <iostream>
 #include <stdexcept>
+
 #include "geometry.hpp"
 
 namespace sergeev
@@ -53,10 +55,27 @@ void sergeev::printShapes(std::ostream &out, const Shape *const *shapes, size_t 
       throw std::overflow_error("Invalid shape dimensions or area");
     }
     total_area += area;
-    min_x = std::min(min_x, frame.pos.x - frame.width * half);
-    max_x = std::max(max_x, frame.pos.x + frame.width * half);
-    min_y = std::min(min_y, frame.pos.y - frame.height * half);
-    max_y = std::max(max_y, frame.pos.y + frame.height * half);
+  const double left = frame.pos.x - frame.width * half;
+  const double right = frame.pos.x + frame.width * half;
+  const double bottom = frame.pos.y - frame.height * half;
+  const double top = frame.pos.y + frame.height * half;
+
+  if (left < min_x)
+  {
+    min_x = left;
+  }
+  if (right > max_x)
+  {
+    max_x = right;
+  }
+  if (bottom < min_y)
+  {
+    min_y = bottom;
+  }
+  if (top > max_y)
+  {
+    max_y = top;
+  }
     out << "Shape " << i + 1 << " area: " << area << '\n';
     out << "Frame: ";
     printFrame(out, frame);

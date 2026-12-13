@@ -20,6 +20,7 @@ namespace sergeev
     void move(const point_t &pos) override;
     void move(double dx, double dy) override;
     void scale(double factor) override;
+    Shape *clone() const override;
 
   private:
     size_t count_;
@@ -27,7 +28,6 @@ namespace sergeev
     point_t pos_;
     double getSignedDoubleArea() const;
     point_t getCentroid() const;
-    Shape *clone() const override;
   };
 }
 

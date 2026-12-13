@@ -1,7 +1,5 @@
 #include "./polygon.hpp"
 #include "./geometry.hpp"
-
-#include <limits>
 #include <stdexcept>
 
 namespace sergeev
