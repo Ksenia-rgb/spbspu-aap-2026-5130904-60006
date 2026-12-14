@@ -12,19 +12,19 @@ namespace zakirov {
 
   int countLetters(const char *str);
   char *replaceChars(char *result, const char *str, char old_char, char new_char);
-  char *readLine();
+  char *readLine(int );
+  std::size_t getLenght(const char *str);
 }
 
 int zakirov::countLetters(const char *str)
 {
-  int used['z' + 1] = {};
   int count = 0;
-  for (std::size_t i = 0; str[i] != '\0'; ++i) {
-    const unsigned char symbol = static_cast< unsigned char >(str[i]);
-    if (std::isalpha(symbol) && (((symbol >= 'a') && (symbol <= 'z')) || ((symbol >= 'A') && (symbol <= 'Z')))) {
-      if (used[symbol] == 0) {
-        used[symbol] = 1;
-        ++count;
+  for (const char *p = str; *p != '\0';+pp) {
+    if (((*p>= 'a')&&(*p <= 'z')) || ((*p>= 'A')&&(*p<='Z'))) {
+      const char *q = str;
+
+      while (q!=p && *q!= *p) {
+        ++q;
       }
     }
   }
@@ -45,7 +45,7 @@ char *zakirov::replaceChars(char *result, const char *str, const char old_char, 
   return result;
 }
 
-char *zakirov::readLine()
+char *zakirov::readLine(int &error)
 {
   std::size_t capacity = 10;
   std::size_t size = 0;
@@ -58,6 +58,7 @@ char *zakirov::readLine()
         const std::size_t maxSize = std::numeric_limits< std::size_t >::max();
         if (capacity == maxSize) {
           delete[] str;
+          error = ERROR_MEMORY;
           return nullptr;
         }
         std::size_t new_capacity = maxSize;
@@ -77,28 +78,39 @@ char *zakirov::readLine()
     }
   } catch (const std::exception &) {
     delete[] str;
+    error = ERROR_MEMORY;
     return nullptr;
   }
   str[size] = '\0';
+  if (!std::cin && (!std::cin.eof() || size == 0)) {
+    delete[] str;
+    error = ERROR_IO;
+    return nullptr;
+  }
   return str;
+}
+
+std::size_t zakirov::getLenght(const char *str) {
+  std::size_t lenght = 0;
+  while (str[lenght] != '\0' {
+    ++lenght;
+  }
+  return length;
 }
 
 int main()
 {
-  char *const str = zakirov::readLine();
+  int error = 0;
+  char *const str = zakirov::readLine(error);
   if (str == nullptr) {
-    std::cerr << "Not enough memory\n";
-    return zakirov::ERROR_MEMORY;
+    if (error == zakirov::ERROR_MEMORY) {
+      std::cerr << "Not enough memory\n";
+    } else {
+      std::cerr << "Input error\n";
+    }
+    return error;
   }
-  if (std::cin.bad() || (!std::cin && str[0] == '\0')) {
-    delete[] str;
-    std::cerr << "Input error\n";
-    return zakirov::ERROR_IO;
-  }
-  std::size_t length = 0;
-  while (str[length] != '\0') {
-    ++length;
-  }
+  const std::size_t length = zakirov::getLength(str);
   char *result = nullptr;
   try {
     result = new char[length + 1];
