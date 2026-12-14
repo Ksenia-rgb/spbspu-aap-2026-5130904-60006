@@ -18,8 +18,7 @@ double aleshin::getTotalArea(const Shape *const *const shapes, const std::size_t
   return sum;
 }
 
-aleshin::rectangle_t aleshin::getTotalFrameRect(const Shape *const *const shapes,
-                                                const std::size_t n)
+aleshin::rectangle_t aleshin::getTotalFrameRect(const Shape *const *const shapes, const std::size_t n)
 {
   if (n == 0)
   {
