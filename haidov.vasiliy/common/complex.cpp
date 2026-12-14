@@ -85,7 +85,8 @@ namespace haidov
 
   void Complex::add(const Shape &shape, size_t index)
   {
-    if (index > size_) {
+    if (index > size_)
+    {
       throw std::out_of_range("Invalid index");
     }
     Shape **const shapes = new Shape *[size_ + 1];
