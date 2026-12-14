@@ -66,8 +66,7 @@ void aleshin::scaleAbout(Shape &shape, const point_t p, const double k)
   shape.move((center.x - p.x) * k, (center.y - p.y) * k);
 }
 
-void aleshin::scaleAll(Shape *const *const shapes, const std::size_t n,
-                       const point_t p, const double k)
+void aleshin::scaleAll(Shape *const *const shapes, const std::size_t n, const point_t p, const double k)
 {
   if (k <= 0.0)
   {
