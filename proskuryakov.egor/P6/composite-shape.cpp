@@ -61,7 +61,7 @@ namespace proskuryakov
     {
       throw std::out_of_range("CompositeShape: invalid insert position");
     }
-    Shape** extended = new Shape*[size_ + 1];
+    Shape** const extended = new Shape*[size_ + 1];
     try
     {
       extended[index] = shape.clone();
