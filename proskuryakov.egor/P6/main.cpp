@@ -9,7 +9,7 @@
 #include "../common/rectangle.hpp"
 #include "../common/shape-utils.hpp"
 #include "../common/shape.hpp"
-#include "composite-shape.hpp"
+#include "../common/composite-shape.hpp"
 
 namespace proskuryakov
 {
