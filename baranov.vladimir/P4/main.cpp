@@ -5,9 +5,10 @@
 #include <stdexcept>
 
 namespace baranov {
-  char* read_line(std::istream& input)
+  char* readLine(std::istream& input)
   {
-    std::size_t capacity = 16;
+    const std::size_t initial_capacity = 16;
+    std::size_t capacity = initial_capacity;
     std::size_t size = 0;
     char* text = new char[capacity];
     try {
@@ -40,7 +41,7 @@ namespace baranov {
     }
   }
 
-  char* remove_vowels(char* dest, const char* source) noexcept
+  char* removeVowels(char* dest, const char* source) noexcept
   {
     std::size_t j = 0;
     for (std::size_t i = 0; source[i] != '\0'; ++i) {
@@ -55,7 +56,7 @@ namespace baranov {
     return dest;
   }
 
-  char* remove_spaces(char* dest, const char* source) noexcept
+  char* removeSpaces(char* dest, const char* source) noexcept
   {
     std::size_t j = 0;
     for (std::size_t i = 0; source[i] != '\0'; ++i) {
@@ -78,14 +79,14 @@ int main()
   char* result = nullptr;
   int code = 0;
   try {
-    source = baranov::read_line(std::cin);
+    source = baranov::readLine(std::cin);
     std::size_t size = 0;
     while (source[size] != '\0') {
       ++size;
     }
     result = new char[size + 1];
-    std::cout << baranov::remove_vowels(result, source) << '\n';
-    std::cout << baranov::remove_spaces(result, source) << '\n';
+    std::cout << baranov::removeVowels(result, source) << '\n';
+    std::cout << baranov::removeSpaces(result, source) << '\n';
     if (!std::cout) {
       throw std::runtime_error("Output error");
     }
