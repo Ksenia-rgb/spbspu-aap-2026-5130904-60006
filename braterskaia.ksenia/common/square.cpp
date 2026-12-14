@@ -29,7 +29,7 @@ namespace braterskaia
 
   rectangle_t Square::getFrameRect() const
   {
-    return {side_, side_, pos_};
+    return {pos_, side_, side_};
   }
 
   void Square::move(const point_t& pos)

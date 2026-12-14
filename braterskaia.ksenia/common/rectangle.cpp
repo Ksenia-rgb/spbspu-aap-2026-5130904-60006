@@ -30,7 +30,7 @@ namespace braterskaia
 
   rectangle_t Rectangle::getFrameRect() const
   {
-    return {width_, height_, pos_};
+    return {pos_, width_, height_};
   }
 
   void Rectangle::move(const point_t& pos)
