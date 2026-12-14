@@ -17,6 +17,11 @@ namespace braterskaia
     Square({0.0, 0.0}, side)
   {}
 
+  Shape* Square::clone() const
+  {
+    return new Square(*this);
+  }
+
   double Square::getArea() const
   {
     return side_ * side_;
@@ -24,7 +29,7 @@ namespace braterskaia
 
   rectangle_t Square::getFrameRect() const
   {
-    return {pos_, side_, side_};
+    return {side_, side_, pos_};
   }
 
   void Square::move(const point_t& pos)
