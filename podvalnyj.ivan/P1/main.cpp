@@ -91,11 +91,9 @@ namespace podvalnyj {
     LocMax loc_max;
     AftMax aft_max;
     int number = 0;
-    input >> number;
-    while (!input.fail() && number != 0) {
+    while ((input >> number) && number != 0) {
       loc_max.next(number);
       aft_max.next(number);
-      input >> number;
     }
     if (input.fail()) {
       error << "Error: invalid sequence\n";
