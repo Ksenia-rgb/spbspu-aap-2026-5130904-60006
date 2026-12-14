@@ -15,6 +15,7 @@ public:
   void move(float shift_x, float shift_y) noexcept override;
   void scale(float coef) noexcept override;
   std::ostream &serialize(std::ostream &os) const noexcept override;
+  virtual Shape *clone() const override;
 };
 
 #endif
