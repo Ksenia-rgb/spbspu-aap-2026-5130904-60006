@@ -40,7 +40,7 @@ namespace braterskaia
   rectangle_t Rubber::getFrameRect() const
   {
     const point_t outer_center = {pos_.x - inner_offset_.x, pos_.y - inner_offset_.y};
-    return {outer_radius_ * TWO, outer_radius_ * TWO, outer_center};
+    return {outer_center, outer_radius_ * TWO, outer_radius_ * TWO};
   }
 
   void Rubber::move(const point_t& pos)
