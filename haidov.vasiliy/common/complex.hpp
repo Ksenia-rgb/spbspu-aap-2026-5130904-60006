@@ -37,7 +37,7 @@ namespace haidov
     Shape** shapes_;
     size_t size_;
     void checkIndex(size_t index) const;
-    void swap(Complex &other) noexcept;
+    void swap(Complex& other) noexcept;
   };
 }
 
