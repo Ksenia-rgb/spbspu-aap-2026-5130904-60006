@@ -13,4 +13,5 @@ namespace haidov {
     point_t pos;
   };
 }
+
 #endif
