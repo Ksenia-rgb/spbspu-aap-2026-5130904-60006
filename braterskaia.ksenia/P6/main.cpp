@@ -1,6 +1,5 @@
 #include <iostream>
 #include <stdexcept>
-#include <cmath>
 #include "../common/rectangle.hpp"
 #include "../common/square.hpp"
 #include "../common/rubber.hpp"
@@ -122,10 +121,6 @@ int main()
     double k = 0.0;
     std::cout << "Enter anchor (x y) and scale coefficient k: ";
     if (!(std::cin >> anchor.x >> anchor.y >> k))
-    {
-      std::cerr << "Error: invalid input\n";
-      return 1;
-    }
     {
       std::cerr << "Error: invalid input\n";
       return 1;
