@@ -121,10 +121,16 @@ int main()
     point_t anchor = {0.0, 0.0};
     double k = 0.0;
     std::cout << "Enter anchor (x y) and scale coefficient k: ";
-    if (!(std::cin >> anchor.x >> anchor.y >> k)
-        || !std::isfinite(anchor.x)
-        || !std::isfinite(anchor.y)
-        || !std::isfinite(k))
+    if (!(std::cin >> anchor.x >> anchor.y >> k))
+    {
+      std::cerr << "Error: invalid input\n";
+      return 1;
+    }
+    if (!std::isfinite(anchor.x) || !std::isfinite(anchor.y) || !std::isfinite(k))
+    {
+      std::cerr << "Error: invalid input\n";
+      return 1;
+    }
     {
       std::cerr << "Error: invalid input\n";
       return 1;
