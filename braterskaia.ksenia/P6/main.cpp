@@ -126,11 +126,6 @@ int main()
       std::cerr << "Error: invalid input\n";
       return 1;
     }
-    if (!std::isfinite(anchor.x) || !std::isfinite(anchor.y) || !std::isfinite(k))
-    {
-      std::cerr << "Error: invalid input\n";
-      return 1;
-    }
     {
       std::cerr << "Error: invalid input\n";
       return 1;
