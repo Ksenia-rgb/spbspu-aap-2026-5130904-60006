@@ -50,12 +50,12 @@ namespace haidov
 
   int lab()
   {
-    Rectangle rect1(rect1width, rect1height, {rect1x, rect1y});
-    Rectangle rect2(rect2width, rect2height, {rect2x, rect2y});
-    Square sq1(sq1width, {sq1x, sq1y});
-    Square sq2(sq2width, {sq1x, sq1y});
-    Diamond diam1(diam1width, diam1height, {diam1x, diam1y});
-    Diamond diam2(diam2width, diam2height, {diam2x, diam2y});
+    const Rectangle rect1(rect1width, rect1height, {rect1x, rect1y});
+    const Rectangle rect2(rect2width, rect2height, {rect2x, rect2y});
+    const Square sq1(sq1width, {sq1x, sq1y});
+    const Square sq2(sq2width, {sq1x, sq1y});
+    const Diamond diam1(diam1width, diam1height, {diam1x, diam1y});
+    const Diamond diam2(diam2width, diam2height, {diam2x, diam2y});
     Complex complex;
     complex.append(diam2);
     complex.add(diam1, 0);
