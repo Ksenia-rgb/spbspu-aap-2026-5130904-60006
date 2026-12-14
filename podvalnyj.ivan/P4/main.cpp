@@ -19,15 +19,17 @@ namespace podvalnyj {
     return len;
   }
 
-  int hasChar(const char * str, char symbol)
-  {
-    for (std::size_t i = 0; str[i] != '\0'; ++i) {
-      if (str[i] == symbol) {
-        return 1;
-      }
+  
+bool hasChar(const char * str, char symbol)
+{
+  for (std::size_t i = 0; str[i] != '\0'; ++i) {
+    if (str[i] == symbol) {
+      return true;
     }
-    return 0;
   }
+  return false;
+}
+
 
   char * readLine(std::istream & input)
   {
