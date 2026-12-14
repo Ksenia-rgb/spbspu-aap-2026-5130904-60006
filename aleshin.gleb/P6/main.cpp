@@ -68,8 +68,7 @@ namespace
     return aleshin::rectangle_t{width, height, center};
   }
 
-  void printInfo(std::ostream &out, const char *const title,
-                 const aleshin::Composite &shapes)
+  void printInfo(std::ostream &out, const char *const title, const aleshin::Composite &shapes)
   {
     out << "=== " << title << " ===\n";
 
