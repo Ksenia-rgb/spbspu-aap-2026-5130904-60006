@@ -1,7 +1,8 @@
 #include "../common/diamond.hpp"
 #include <limits>
 
-namespace haidov {
+namespace haidov
+{
   const float notMagicalNumber = 2.0;
   
   Diamond::Diamond(float width, float height, point_t pos):
