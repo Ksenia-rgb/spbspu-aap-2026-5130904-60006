@@ -84,26 +84,36 @@ namespace braterskaia
     {
       const Shape& shape = composite.at(i);
       const rectangle_t rect = shape.getFrameRect();
-      std::cout << "  Shape " << i << ": area=" << shape.getArea()
-                << ", frame pos=(" << rect.pos.x << ", " << rect.pos.y
-                << "), w=" << rect.width << ", h=" << rect.height << '\n';
+      std::cout << "  Shape " << i << ": area=" << shape.getArea() << ',';
+      std::cout << " frame pos=(" << rect.pos.x << ", " << rect.pos.y << ')';
+      std::cout << ", w=" << rect.width << ", h=" << rect.height << '\n';
     }
     std::cout << "Total area: " << getTotalArea(composite) << '\n';
     const rectangle_t total = getTotalFrameRect(composite);
-    std::cout << "Total frame: pos=(" << total.pos.x << ", " << total.pos.y
-              << "), w=" << total.width << ", h=" << total.height << '\n';
+    std::cout << "Total frame: pos=(" << total.pos.x << ", " << total.pos.y << ')';
+    std::cout << ", w=" << total.width << ", h=" << total.height << '\n';
   }
 }
 
 int main()
 {
   using namespace braterskaia;
+
+  const double rect_w = 4.0;
+  const double rect_h = 2.0;
+  const double sq_x = 2.0;
+  const double sq_y = 2.0;
+  const double sq_side = 2.0;
+  const double rub_outer = 5.0;
+  const double rub_inner = 1.0;
+  const double rub_offset = 1.0;
+
   try
   {
     CompositeShape composite;
-    composite.append(Rectangle({0.0, 0.0}, 4.0, 2.0));
-    composite.preappend(Square({2.0, 2.0}, 2.0));
-    composite.add(1, Rubber({0.0, 0.0}, 5.0, 1.0, {1.0, 0.0}));
+    composite.append(Rectangle({0.0, 0.0}, rect_w, rect_h));
+    composite.preappend(Square({sq_x, sq_y}, sq_side));
+    composite.add(1, Rubber({0.0, 0.0}, rub_outer, rub_inner, {rub_offset, 0.0}));
 
     std::cout << "--- Before scaling ---\n";
     printReport(composite);
@@ -111,10 +121,10 @@ int main()
     point_t anchor = {0.0, 0.0};
     double k = 0.0;
     std::cout << "Enter anchor (x y) and scale coefficient k: ";
-    if (!(std::cin >> anchor.x >> anchor.y >> k)
-        || !std::isfinite(anchor.x)
-        || !std::isfinite(anchor.y)
-        || !std::isfinite(k))
+    if (!(std::cin >> anchor.x >> anchor.y >> k) ||
+        !std::isfinite(anchor.x) ||
+        !std::isfinite(anchor.y) ||
+        !std::isfinite(k))
     {
       std::cerr << "Error: invalid input\n";
       return 1;

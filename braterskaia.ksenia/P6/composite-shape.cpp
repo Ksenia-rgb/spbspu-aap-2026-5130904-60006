@@ -80,7 +80,7 @@ namespace braterskaia
       throw std::out_of_range("Invalid insert position");
     }
     reserve(size_ + 1);
-    Shape* cloned = shape.clone();
+    Shape* const cloned = shape.clone();
     for (std::size_t i = size_; i > index; --i)
     {
       shapes_[i] = shapes_[i - 1];
@@ -219,7 +219,7 @@ namespace braterskaia
     {
       return;
     }
-    Shape** new_shapes = new Shape*[new_capacity];
+    Shape** const new_shapes = new Shape*[new_capacity];
     for (std::size_t i = 0; i < size_; ++i)
     {
       new_shapes[i] = shapes_[i];
