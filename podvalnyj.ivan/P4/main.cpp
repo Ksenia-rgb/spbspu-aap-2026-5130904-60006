@@ -19,17 +19,15 @@ namespace podvalnyj {
     return len;
   }
 
-  
-bool hasChar(const char * str, char symbol)
-{
-  for (std::size_t i = 0; str[i] != '\0'; ++i) {
-    if (str[i] == symbol) {
-      return true;
+  bool hasChar(const char * str, char symbol)
+  {
+    for (std::size_t i = 0; str[i] != '\0'; ++i) {
+      if (str[i] == symbol) {
+        return true;
+      }
     }
+    return false;
   }
-  return false;
-}
-
 
   char * readLine(std::istream & input)
   {
@@ -113,7 +111,6 @@ bool hasChar(const char * str, char symbol)
     }
     std::cout << uniTwo(uni, str, SECOND_UNI_TWO) << "\n";
     std::free(uni);
-
     char * const unc = static_cast< char * >(std::malloc(len + length(SECOND_UNC_SYM) + 1));
     if (unc == nullptr) {
       return ERROR_MEMORY;
