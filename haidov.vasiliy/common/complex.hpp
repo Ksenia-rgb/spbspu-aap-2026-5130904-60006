@@ -11,12 +11,12 @@ namespace haidov
   {
   public:
     Complex() noexcept;
-    Complex(const Complex &other);
-    Complex(Complex &&other) noexcept;
+    Complex(const Complex& other);
+    Complex(Complex&& other) noexcept;
     ~Complex();
-    Complex &operator=(const Complex &other);
-    Complex &operator=(Complex &&other) noexcept;
-    void preappend(const Shape &shape);
+    Complex& operator=(const Complex& other);
+    Complex& operator=(Complex&& other) noexcept;
+    void preappend(const Shape& shape);
     void append(const Shape& shape);
     void add(const Shape& shape, size_t index);
     const Shape& at(size_t index) const;
