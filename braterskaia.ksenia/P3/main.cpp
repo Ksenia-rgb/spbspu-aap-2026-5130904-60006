@@ -119,24 +119,24 @@ namespace braterskaia
         continue;
       }
 
-      bool hasZero = false;
-      bool hasElements = false;
+      bool has_zero = false;
+      bool has_elements = false;
 
       for (std::size_t i = 0; i < rows; ++i)
       {
         const long long j = static_cast< long long >(i) + offset;
         if (j >= 0 && j < static_cast< long long >(cols))
         {
-          hasElements = true;
+          has_elements = true;
           if (matrix[i * cols + static_cast< std::size_t >(j)] == 0)
           {
-            hasZero = true;
+            has_zero = true;
             break;
           }
         }
       }
 
-      if (hasElements && !hasZero)
+      if (has_elements && !has_zero)
       {
         ++count;
       }
@@ -171,15 +171,15 @@ int main(int argc, char* argv[])
     return ERR_INPUT;
   }
 
-  std::ifstream inFile(argv[2]);
-  if (!inFile)
+  std::ifstream in_file(argv[2]);
+  if (!in_file)
   {
     std::cerr << "Error: cannot open input file\n";
     return ERR_INPUT;
   }
 
-  std::ofstream outFile(argv[3]);
-  if (!outFile)
+  std::ofstream out_file(argv[3]);
+  if (!out_file)
   {
     std::cerr << "Error: cannot open output file\n";
     return ERR_INPUT;
@@ -188,7 +188,7 @@ int main(int argc, char* argv[])
   std::size_t rows = 0;
   std::size_t cols = 0;
 
-  const int readResult = readDimensions(inFile, rows, cols);
+  const int readResult = readDimensions(in_file, rows, cols);
   if (readResult != 0)
   {
     return readResult;
@@ -196,7 +196,7 @@ int main(int argc, char* argv[])
 
   if (rows == 0 || cols == 0)
   {
-    outFile << 0 << '\n';
+    out_file << 0 << '\n';
     return 0;
   }
 
@@ -213,39 +213,39 @@ int main(int argc, char* argv[])
   {
     int matrix[MAX_ELEMENTS];
 
-    if (!readMatrix(inFile, matrix, rows, cols))
+    if (!readMatrix(in_file, matrix, rows, cols))
     {
       std::cerr << "Error: invalid matrix data\n";
       return ERR_MATRIX;
     }
 
-    if (hasExtraInput(inFile))
+    if (hasExtraInput(in_file))
     {
       std::cerr << "Error: extra values after matrix\n";
       return ERR_MATRIX;
     }
 
-    processMatrix(matrix, rows, cols, outFile);
+    processMatrix(matrix, rows, cols, out_file);
   }
   else if (mode == MODE_DYNAMIC)
   {
     int* const matrix = new int[totalElements];
 
-    if (!readMatrix(inFile, matrix, rows, cols))
+    if (!readMatrix(in_file, matrix, rows, cols))
     {
       delete[] matrix;
       std::cerr << "Error: invalid matrix data\n";
       return ERR_MATRIX;
     }
 
-    if (hasExtraInput(inFile))
+    if (hasExtraInput(in_file))
     {
       delete[] matrix;
       std::cerr << "Error: extra values after matrix\n";
       return ERR_MATRIX;
     }
 
-    processMatrix(matrix, rows, cols, outFile);
+    processMatrix(matrix, rows, cols, out_file);
 
     delete[] matrix;
   }
