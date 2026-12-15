@@ -3,75 +3,80 @@
 #include <cctype>
 #include <cstddef>
 
-const int ERR_INPUT = 1;
-const std::size_t BUF_SIZE = 1024;
-const std::size_t ASCII_SIZE = 128;
-
-void taskShrSym(const char* src, char* dst)
+namespace braterskaia
 {
-  bool present[ASCII_SIZE] = {false};
-  bool has_upper = false;
-  bool has_lower = false;
+  const int ERR_INPUT = 1;
+  const std::size_t BUF_SIZE = 1024;
+  const std::size_t ASCII_SIZE = 128;
 
-  for (std::size_t i = 0; src[i] != '\0'; ++i)
+  void findMissingLetters(const char* src, char* dst)
   {
-    const unsigned char c = static_cast< unsigned char >(src[i]);
-    if (std::isalpha(c))
-    {
-      present[c] = true;
-      if (std::isupper(c))
-      {
-        has_upper = true;
-      }
-      if (std::islower(c))
-      {
-        has_lower = true;
-      }
-    }
-  }
+    bool present[ASCII_SIZE] = {false};
+    bool has_upper = false;
+    bool has_lower = false;
 
-  std::size_t k = 0;
-
-  if (has_upper)
-  {
-    for (int c = 'A'; c <= 'Z'; ++c)
+    for (std::size_t i = 0; src[i] != '\0'; ++i)
     {
-      if (!present[c])
+      const unsigned char c = static_cast< unsigned char >(src[i]);
+      if (std::isalpha(c))
       {
-        dst[k++] = static_cast< char >(c);
+        present[c] = true;
+        if (std::isupper(c))
+        {
+          has_upper = true;
+        }
+        if (std::islower(c))
+        {
+          has_lower = true;
+        }
       }
     }
-  }
 
-  if (has_lower)
-  {
-    for (int c = 'a'; c <= 'z'; ++c)
+    std::size_t k = 0;
+
+    if (has_upper)
     {
-      if (!present[c])
+      for (int c = 'A'; c <= 'Z'; ++c)
       {
-        dst[k++] = static_cast< char >(c);
+        if (!present[c])
+        {
+          dst[k++] = static_cast< char >(c);
+        }
       }
     }
-  }
 
-  dst[k] = '\0';
-}
-
-void taskLatRmv(const char* src, char* dst)
-{
-  std::size_t k = 0;
-  for (std::size_t i = 0; src[i] != '\0'; ++i)
-  {
-    if (!std::isalpha(static_cast< unsigned char >(src[i])))
+    if (has_lower)
     {
-      dst[k++] = src[i];
+      for (int c = 'a'; c <= 'z'; ++c)
+      {
+        if (!present[c])
+        {
+          dst[k++] = static_cast< char >(c);
+        }
+      }
     }
+
+    dst[k] = '\0';
   }
-  dst[k] = '\0';
+
+  void removeLatinLetters(const char* src, char* dst)
+  {
+    std::size_t k = 0;
+    for (std::size_t i = 0; src[i] != '\0'; ++i)
+    {
+      if (!std::isalpha(static_cast< unsigned char >(src[i])))
+      {
+        dst[k++] = src[i];
+      }
+    }
+    dst[k] = '\0';
+  }
 }
 
 int main()
 {
+  using namespace braterskaia;
+
   char* const src = static_cast< char* >(std::malloc(BUF_SIZE));
   char* const res1 = static_cast< char* >(std::malloc(BUF_SIZE));
   char* const res2 = static_cast< char* >(std::malloc(BUF_SIZE));
@@ -103,8 +108,8 @@ int main()
     return ERR_INPUT;
   }
 
-  taskShrSym(src, res1);
-  taskLatRmv(src, res2);
+  findMissingLetters(src, res1);
+  removeLatinLetters(src, res2);
 
   std::cout << res1 << '\n';
   std::cout << res2 << '\n';
