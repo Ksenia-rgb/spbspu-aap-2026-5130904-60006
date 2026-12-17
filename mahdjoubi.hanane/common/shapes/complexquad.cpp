@@ -46,3 +46,7 @@ void mahdjoubi::Complexquad::scale(double factor)
   width_ *= factor;
   height_ *= factor;
 }
+mahdjoubi::Shape * mahdjoubi::Complexquad::clone() const
+{
+  return new Complexquad(*this);
+}
