@@ -42,3 +42,7 @@ void mahdjoubi::Rectangle::scale(double factor)
   rect_.width *= factor;
   rect_.height *= factor;
 }
+mahdjoubi::Shape * mahdjoubi::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
