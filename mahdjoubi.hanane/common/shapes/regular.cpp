@@ -70,3 +70,7 @@ void mahdjoubi::Regular::scale(double factor)
 
   radius_ *= factor;
 }
+mahdjoubi::Shape * mahdjoubi::Regular::clone() const
+{
+  return new Regular(*this);
+}
