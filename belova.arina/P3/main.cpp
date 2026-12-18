@@ -5,6 +5,18 @@
 namespace belova {
   constexpr std::size_t max_elements = 10000;
 
+  constexpr int stack_mode = 1;
+  constexpr int heap_mode = 2;
+
+  constexpr char stack_mode_argument = '1';
+  constexpr char heap_mode_argument = '2';
+
+  constexpr int success_code = 0;
+  constexpr int argument_error_code = 1;
+  constexpr int input_error_code = 2;
+
+  constexpr int expected_argument_count = 4;
+
   void transformSpiral(int *matrix, std::size_t rows, std::size_t cols)
   {
     std::size_t top = 0;
@@ -44,46 +56,8 @@ namespace belova {
     }
   }
 
-  bool run(std::istream &input, std::ostream &output, int mode)
+  std::size_t countMinRowMaxCol(const int *matrix, std::size_t rows, std::size_t cols)
   {
-    std::size_t rows = 0;
-    std::size_t cols = 0;
-
-    if (!(input >> rows >> cols)) {
-      return false;
-    }
-
-    if (rows == 0 && cols == 0) {
-      output << 0 << '\n';
-      output << "0 0\n";
-      return output.good();
-    }
-
-    if (rows == 0 || cols == 0 || rows > max_elements || cols > max_elements) {
-      return false;
-    }
-
-    if (rows > max_elements / cols) {
-      return false;
-    }
-
-    const std::size_t total = rows * cols;
-    int stack_matrix[max_elements] = {};
-    int *matrix = stack_matrix;
-
-    if (mode == 2) {
-      matrix = new int[total];
-    }
-
-    for (std::size_t i = 0; i < total; ++i) {
-      if (!(input >> matrix[i])) {
-        if (mode == 2) {
-          delete[] matrix;
-        }
-        return false;
-      }
-    }
-
     std::size_t count = 0;
 
     for (std::size_t i = 0; i < rows; ++i) {
@@ -112,6 +86,51 @@ namespace belova {
       }
     }
 
+    return count;
+  }
+
+  bool run(std::istream &input, std::ostream &output, const int mode)
+  {
+    std::size_t rows = 0;
+    std::size_t cols = 0;
+
+    if (!(input >> rows >> cols)) {
+      return false;
+    }
+
+    if (rows == 0 && cols == 0) {
+      output << 0 << '\n';
+      output << "0 0\n";
+      return output.good();
+    }
+
+    if (rows == 0 || cols == 0 || rows > max_elements || cols > max_elements) {
+      return false;
+    }
+
+    if (rows > max_elements / cols) {
+      return false;
+    }
+
+    const std::size_t total = rows * cols;
+    int stack_matrix[max_elements] = {};
+    int *matrix = stack_matrix;
+
+    if (mode == heap_mode) {
+      matrix = new int[total];
+    }
+
+    for (std::size_t i = 0; i < total; ++i) {
+      if (!(input >> matrix[i])) {
+        if (mode == heap_mode) {
+          delete[] matrix;
+        }
+        return false;
+      }
+    }
+
+    const std::size_t count = countMinRowMaxCol(matrix, rows, cols);
+
     output << count << '\n';
 
     transformSpiral(matrix, rows, cols);
@@ -128,7 +147,7 @@ namespace belova {
       }
     }
 
-    if (mode == 2) {
+    if (mode == heap_mode) {
       delete[] matrix;
     }
 
@@ -138,39 +157,39 @@ namespace belova {
 
 int main(int argc, char **argv)
 {
-  if (argc != 4) {
+  if (argc != belova::expected_argument_count) {
     std::cerr << "incorrect number of arguments\n";
-    return 1;
+    return belova::argument_error_code;
   }
 
-  if (argv[1][0] != '1' && argv[1][0] != '2') {
+  if (argv[1][0] != belova::stack_mode_argument && argv[1][0] != belova::heap_mode_argument) {
     std::cerr << "incorrect mode\n";
-    return 1;
+    return belova::argument_error_code;
   }
 
   if (argv[1][1] != '\0') {
     std::cerr << "incorrect mode\n";
-    return 1;
+    return belova::argument_error_code;
   }
 
   std::ifstream input(argv[2]);
   if (!input) {
     std::cerr << "cannot open input file\n";
-    return 2;
+    return belova::input_error_code;
   }
 
   std::ofstream output(argv[3]);
   if (!output) {
     std::cerr << "cannot open output file\n";
-    return 2;
+    return belova::input_error_code;
   }
 
-  const int mode = argv[1][0] - '0';
+  const int mode = (argv[1][0] == belova::heap_mode_argument) ? belova::heap_mode : belova::stack_mode;
 
   if (!belova::run(input, output, mode)) {
     std::cerr << "incorrect input data\n";
-    return 2;
+    return belova::input_error_code;
   }
 
-  return 0;
+  return belova::success_code;
 }
