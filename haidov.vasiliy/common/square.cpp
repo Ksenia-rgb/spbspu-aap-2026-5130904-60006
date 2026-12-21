@@ -1,7 +1,6 @@
 #include "../common/square.hpp"
 #include <limits>
 
-
 namespace haidov
 {
   Square::Square(float width, point_t pos)
