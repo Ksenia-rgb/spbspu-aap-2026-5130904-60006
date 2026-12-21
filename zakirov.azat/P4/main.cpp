@@ -19,8 +19,7 @@ int zakirov::countLetters(const char *str)
 {
   int count = 0;
   for (const char *p = str; *p != '\0'; ++p) {
-    if (((*p >= 'a') && (*p <= 'z')) ||
-        ((*p >= 'A') && (*p <= 'Z'))) {
+    if (((*p >= 'a') && (*p <= 'z')) || ((*p >= 'A') && (*p <= 'Z'))) {
       const char *q = str;
       while (q != p && *q != *p) {
         ++q;
