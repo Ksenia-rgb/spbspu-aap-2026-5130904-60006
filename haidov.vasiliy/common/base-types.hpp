@@ -6,7 +6,7 @@ namespace haidov {
   {
     float x, y;
   };
-  
+
   struct rectangle_t
   {
     float width, height;
