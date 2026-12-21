@@ -90,7 +90,45 @@ namespace sherbakov {
     }
     return 0;
   }
+
+  int processMatrix(int* a, size_t rows, size_t cols, std::ifstream& in, const char* out_name)
+  {
+    const size_t total = rows * cols;
+
+    bool read_ok = true;
+    for (size_t k = 0; k < total; ++k) {
+      if (!(in >> a[k])) {
+        read_ok = false;
+        break;
+      }
+    }
+    if (!read_ok) {
+      std::cerr << "Error: not enough matrix elements\n";
+      return ERR_FILE;
+    }
+    in >> std::ws;
+
+    if (!in.eof()) {
+      std::cerr << "Error: extra values after matrix\n";
+      return ERR_FILE;
+    }
+
+    const size_t task9_result = countCols(a, rows, cols);
+    const long long task13_result = maxSum(a, rows, cols);
+
+    std::ofstream out(out_name);
+    if (!out.is_open()) {
+      std::cerr << "Error: cannot open output file\n";
+      return ERR_FILE;
+    }
+
+    out << task9_result << '\n';
+    out << task13_result << '\n';
+
+    return 0;
+  }
 }
+
 int main(int argc, char** argv)
 {
   using namespace sherbakov;
@@ -133,65 +171,24 @@ int main(int argc, char** argv)
 
   const size_t total = static_cast< size_t >(total_ll);
 
-  int* a = nullptr;
-  bool dynamic = false;
-
   if (mode == MODE_STATIC) {
     if (total > MAX_STATIC) {
       std::cerr << "Error: too many elements for static storage\n";
       return ERR_FILE;
     }
-    static int static_buf[MAX_STATIC];
-    a = static_buf;
-  } else {
-    try {
-      a = new int[total];
-      dynamic = true;
-    } catch (const std::bad_alloc&) {
-      std::cerr << "Error: cannot allocate memory\n";
-      return ERR_FILE;
-    }
+    int static_buf[MAX_STATIC];
+    return processMatrix(static_buf, rows, cols, in, argv[3]);
   }
 
-  bool read_ok = true;
-  for (size_t k = 0; k < total; ++k) {
-    if (!(in >> a[k])) {
-      read_ok = false;
-      break;
-    }
-  }
-  if (!read_ok) {
-    std::cerr << "Error: not enough matrix elements\n";
-    if (dynamic) {
-      delete[] a;
-    }
-    return ERR_FILE;
-  }
-  in >> std::ws;
-
-  if (!in.eof()) {
-    std::cerr << "Error: extra values after matrix\n";
-    if (dynamic) {
-      delete[] a;
-    }
+  int* a = nullptr;
+  try {
+    a = new int[total];
+  } catch (const std::bad_alloc&) {
+    std::cerr << "Error: cannot allocate memory\n";
     return ERR_FILE;
   }
 
-  const size_t task9_result = countCols(a, rows, cols);
-  const long long task13_result = maxSum(a, rows, cols);
-
-  if (dynamic) {
-    delete[] a;
-  }
-
-  std::ofstream out(argv[3]);
-  if (!out.is_open()) {
-    std::cerr << "Error: cannot open output file\n";
-    return ERR_FILE;
-  }
-
-  out << task9_result << '\n';
-  out << task13_result << '\n';
-
-  return 0;
+  const int result = processMatrix(a, rows, cols, in, argv[3]);
+  delete[] a;
+  return result;
 }
