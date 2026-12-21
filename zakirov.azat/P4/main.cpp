@@ -1,4 +1,3 @@
-#include <cctype>
 #include <cstddef>
 #include <exception>
 #include <iostream>
@@ -12,19 +11,22 @@ namespace zakirov {
 
   int countLetters(const char *str);
   char *replaceChars(char *result, const char *str, char old_char, char new_char);
-  char *readLine(int );
-  std::size_t getLenght(const char *str);
+  char *readLine(int &error);
+  std::size_t getLength(const char *str);
 }
 
 int zakirov::countLetters(const char *str)
 {
   int count = 0;
-  for (const char *p = str; *p != '\0';+pp) {
-    if (((*p>= 'a')&&(*p <= 'z')) || ((*p>= 'A')&&(*p<='Z'))) {
+  for (const char *p = str; *p != '\0'; ++p) {
+    if (((*p >= 'a') && (*p <= 'z')) ||
+        ((*p >= 'A') && (*p <= 'Z'))) {
       const char *q = str;
-
-      while (q!=p && *q!= *p) {
+      while (q != p && *q != *p) {
         ++q;
+      }
+      if (q == p) {
+        ++count;
       }
     }
   }
@@ -90,10 +92,11 @@ char *zakirov::readLine(int &error)
   return str;
 }
 
-std::size_t zakirov::getLenght(const char *str) {
-  std::size_t lenght = 0;
-  while (str[lenght] != '\0' {
-    ++lenght;
+std::size_t zakirov::getLength(const char *str)
+{
+  std::size_t length = 0;
+  while (str[length] != '\0') {
+    ++length;
   }
   return length;
 }
