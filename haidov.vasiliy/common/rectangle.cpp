@@ -1,7 +1,6 @@
 #include "../common/rectangle.hpp"
 #include <limits>
 
-
 namespace haidov
 {
   Rectangle::Rectangle(float width, float height, point_t pos):
