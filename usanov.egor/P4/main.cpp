@@ -1,3 +1,4 @@
+
 #include <cctype>
 #include <cstddef>
 #include <cstdlib>
@@ -5,6 +6,8 @@
 
 namespace usanov
 {
+  constexpr std::size_t initial_capacity = 16;
+
   std::size_t removeSpaces(const char * src, char * dst)
   {
     std::size_t len = 0;
@@ -43,16 +46,21 @@ namespace usanov
 
   bool readLine(char *& line, std::size_t & length)
   {
-    std::size_t capacity = 16;
+    std::size_t capacity = initial_capacity;
     line = static_cast< char * >(std::malloc(capacity));
     if (line == nullptr)
     {
       return false;
     }
+
     length = 0;
     char symbol = 0;
+    bool got_input = false;
+
     while (std::cin.get(symbol) && symbol != '\n')
     {
+      got_input = true;
+
       if (length + 2 > capacity)
       {
         const std::size_t new_capacity = capacity * 2;
@@ -73,6 +81,14 @@ namespace usanov
       }
       line[length++] = symbol;
     }
+
+    if (!got_input && std::cin.eof())
+    {
+      std::free(line);
+      line = nullptr;
+      return false;
+    }
+
     line[length] = '\0';
     return true;
   }
@@ -84,7 +100,7 @@ int main()
   std::size_t length = 0;
   if (!usanov::readLine(line, length))
   {
-    std::cerr << "Not enough memory for input string\n";
+    std::cerr << "No input or not enough memory for input string\n";
     return 1;
   }
 
