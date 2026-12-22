@@ -40,7 +40,7 @@ namespace usanov
     dst[len] = '\0';
     return len;
   }
-  
+
   bool readLine(char *& line, std::size_t & length)
   {
     std::size_t capacity = 16;
