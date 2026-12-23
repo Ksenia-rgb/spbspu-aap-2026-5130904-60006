@@ -43,8 +43,7 @@ namespace chizhova
     return count;
   }
 
-  static long long sumDiagonal(const int *matrix, std::size_t rows, std::size_t cols,
-      std::size_t row, std::size_t col)
+  static long long sumDiagonal(const int *matrix, std::size_t rows, std::size_t cols, std::size_t row, std::size_t col)
   {
     long long sum = 0;
     while (row < rows && col < cols)
@@ -82,8 +81,7 @@ namespace chizhova
     return min_sum;
   }
 
-  static bool processMatrix(std::istream &input, std::ostream &output,
-      int *matrix, std::size_t rows, std::size_t cols)
+  static bool processMatrix(std::istream &input, std::ostream &output, int *matrix, std::size_t rows, std::size_t cols)
   {
     const std::size_t size = rows * cols;
     for (std::size_t index = 0; index < size; ++index)
@@ -144,7 +142,7 @@ namespace chizhova
     }
     else
     {
-      int *matrix = new (std::nothrow) int[size];
+      int *const matrix = new (std::nothrow) int[size];
       if (matrix == nullptr)
       {
         std::cerr << "Memory allocation error\n";
