@@ -18,6 +18,11 @@ chizhova::Regular::Regular(const point_t& center, double vertex_count, double ra
   }
 }
 
+std::unique_ptr< chizhova::Shape > chizhova::Regular::clone() const
+{
+  return std::make_unique< Regular >(*this);
+}
+
 double chizhova::Regular::getArea() const
 {
   const double step = 2.0 * detail::pi / vertex_count_;

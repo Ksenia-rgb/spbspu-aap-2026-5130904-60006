@@ -9,6 +9,7 @@ namespace chizhova
   {
   public:
     Regular(const point_t& center, double vertex_count, double radius = 1.0);
+    std::unique_ptr< Shape > clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& position) override;

@@ -1,8 +1,12 @@
 #include "shape-utilities.hpp"
 #include <algorithm>
 #include <cmath>
+#include <iomanip>
+#include <istream>
 #include <ostream>
+#include <sstream>
 #include <stdexcept>
+#include <string>
 #include "shape-common.hpp"
 
 namespace
@@ -49,6 +53,22 @@ namespace
       return std::fma(factor, value, (1.0 - factor) * pivot);
     }
     return chizhova::detail::finiteResult(std::fma(factor - 1.0, value - pivot, value));
+  }
+
+  double readNumber(std::istream& input)
+  {
+    std::string token;
+    if (!(input >> token))
+    {
+      throw std::invalid_argument("Enter two coordinates and a positive scale factor.");
+    }
+    std::istringstream number_input(token);
+    double value = 0.0;
+    if (!(number_input >> value) || !number_input.eof())
+    {
+      throw std::invalid_argument("Invalid numeric input.");
+    }
+    return value;
   }
 }
 
@@ -155,4 +175,18 @@ void chizhova::printSummary(
   out << "Total area = " << area << '\n';
   out << "Group ";
   printFrame(out, frame);
+}
+
+void chizhova::runScalingDemo(
+    std::istream& input, std::ostream& output, Shape* const shapes[], const char* const names[], std::size_t count)
+{
+  constexpr int output_precision = 6;
+  output << std::setprecision(output_precision);
+  printSummary(output, "Before scaling", shapes, names, count);
+
+  output << "Enter the scaling center (x y) and factor:\n";
+  const point_t pivot = {readNumber(input), readNumber(input)};
+  const double factor = readNumber(input);
+  scaleShapes(shapes, count, pivot, factor);
+  printSummary(output, "After scaling", shapes, names, count);
 }

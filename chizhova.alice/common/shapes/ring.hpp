@@ -9,6 +9,7 @@ namespace chizhova
   {
   public:
     Ring(const point_t& center, double outer_radius, double inner_radius);
+    std::unique_ptr< Shape > clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& position) override;

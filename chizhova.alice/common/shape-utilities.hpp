@@ -12,6 +12,8 @@ namespace chizhova
   void scaleShapes(Shape* const shapes[], std::size_t count, const point_t& pivot, double factor);
   void printSummary(
       std::ostream& out, const char* title, const Shape* const shapes[], const char* const names[], std::size_t count);
+  void runScalingDemo(
+      std::istream& input, std::ostream& output, Shape* const shapes[], const char* const names[], std::size_t count);
 }
 
 #endif

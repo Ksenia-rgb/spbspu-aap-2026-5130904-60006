@@ -16,6 +16,11 @@ chizhova::Ring::Ring(const point_t& center, double outer_radius, double inner_ra
   }
 }
 
+std::unique_ptr< chizhova::Shape > chizhova::Ring::clone() const
+{
+  return std::make_unique< Ring >(*this);
+}
+
 double chizhova::Ring::getArea() const
 {
   const double thickness = outer_radius_ - inner_radius_;
