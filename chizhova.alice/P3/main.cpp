@@ -1,113 +1,163 @@
-#include <iostream>
-#include <fstream>
 #include <cstddef>
-#include <limits>
 #include <cstring>
+#include <fstream>
+#include <iostream>
+#include <limits>
+#include <new>
 
 namespace chizhova
 {
-  int run(int argc, char **argv)
+  static bool readDimension(std::istream &input, std::size_t &dimension)
   {
-    if (argc != 4 || (std::strcmp(argv[1], "1") != 0 && std::strcmp(argv[1], "2") != 0))
+    input >> std::ws;
+    if (input.peek() == '-')
     {
-      std::cerr << "Invalid arguments\n";
-      return 1;
+      return false;
     }
-    std::ifstream in(argv[2]);
-    std::ofstream out(argv[3]);
-    if (!in || !out)
+    return static_cast< bool >(input >> dimension);
+  }
+
+  static std::size_t countColumns(const int *matrix, std::size_t rows, std::size_t cols)
+  {
+    if (rows == 0)
     {
-      std::cerr << "File error\n";
-      return 1;
-    }
-    std::size_t rows = 0;
-    std::size_t cols = 0;
-    if (!(in >> rows >> cols))
-    {
-      std::cerr << "Input error\n";
-      return 1;
-    }
-    if (rows == 0 || cols == 0)
-    {
-      out << 0 << "\n" << 0 << "\n";
       return 0;
     }
-    const bool is_dyn = (std::strcmp(argv[1], "2") == 0);
-    constexpr int max_sz = 100;
-    int *dyn_mat = nullptr;
-    int stat_mat[max_sz][max_sz];
-    auto get = [&](std::size_t r, std::size_t c) -> int &
+    std::size_t count = 0;
+    for (std::size_t col = 0; col < cols; ++col)
     {
-      return is_dyn ? dyn_mat[r * cols + c] : stat_mat[r][c];
-    };
-    if (is_dyn)
-    {
-      dyn_mat = new int[rows * cols];
-    }
-    for (std::size_t i = 0; i < rows; ++i)
-    {
-      for (std::size_t j = 0; j < cols; ++j)
+      bool has_equal = false;
+      for (std::size_t row = 1; row < rows; ++row)
       {
-        if (!(in >> get(i, j)))
+        if (matrix[row * cols + col] == matrix[(row - 1) * cols + col])
         {
-          std::cerr << "Input error\n";
-          if (is_dyn)
-          {
-            delete[] dyn_mat;
-          }
-          return 1;
-        }
-      }
-    }
-    std::size_t valid_cols = 0;
-    for (std::size_t j = 0; j < cols; ++j)
-    {
-      bool has_dup = false;
-      for (std::size_t i = 1; i < rows; ++i)
-      {
-        if (get(i, j) == get(i - 1, j))
-        {
-          has_dup = true;
+          has_equal = true;
           break;
         }
       }
-      if (!has_dup)
+      if (!has_equal)
       {
-        ++valid_cols;
+        ++count;
       }
     }
-    int min_sum = std::numeric_limits< int >::max();
-    bool found = false;
-    const std::ptrdiff_t start_d = -(static_cast< std::ptrdiff_t >(rows) - 1);
-    const std::ptrdiff_t end_d = static_cast< std::ptrdiff_t >(cols);
-    for (std::ptrdiff_t d = start_d; d < end_d; ++d)
+    return count;
+  }
+
+  static long long sumDiagonal(const int *matrix, std::size_t rows, std::size_t cols,
+      std::size_t row, std::size_t col)
+  {
+    long long sum = 0;
+    while (row < rows && col < cols)
     {
-      if (d == 0)
-      {
-        continue;
-      }
-      int sum = 0;
-      bool has_el = false;
-      for (std::size_t i = 0; i < rows; ++i)
-      {
-        const std::ptrdiff_t j = static_cast< std::ptrdiff_t >(i) + d;
-        if (j >= 0 && j < static_cast< std::ptrdiff_t >(cols))
-        {
-          sum += get(i, static_cast< std::size_t >(j));
-          has_el = true;
-        }
-      }
-      if (has_el && (!found || sum < min_sum))
+      sum += matrix[row * cols + col];
+      ++row;
+      ++col;
+    }
+    return sum;
+  }
+
+  static long long findMinDiagonalSum(const int *matrix, std::size_t rows, std::size_t cols)
+  {
+    if (rows == 0 || cols == 0 || (rows == 1 && cols == 1))
+    {
+      return 0;
+    }
+    long long min_sum = std::numeric_limits< long long >::max();
+    for (std::size_t col = 1; col < cols; ++col)
+    {
+      const long long sum = sumDiagonal(matrix, rows, cols, 0, col);
+      if (sum < min_sum)
       {
         min_sum = sum;
-        found = true;
       }
     }
-    if (is_dyn)
+    for (std::size_t row = 1; row < rows; ++row)
     {
-      delete[] dyn_mat;
+      const long long sum = sumDiagonal(matrix, rows, cols, row, 0);
+      if (sum < min_sum)
+      {
+        min_sum = sum;
+      }
     }
-    out << valid_cols << "\n" << min_sum << "\n";
+    return min_sum;
+  }
+
+  static bool processMatrix(std::istream &input, std::ostream &output,
+      int *matrix, std::size_t rows, std::size_t cols)
+  {
+    const std::size_t size = rows * cols;
+    for (std::size_t index = 0; index < size; ++index)
+    {
+      if (!(input >> matrix[index]))
+      {
+        return false;
+      }
+    }
+    output << countColumns(matrix, rows, cols) << '\n';
+    output << findMinDiagonalSum(matrix, rows, cols) << '\n';
+    output.flush();
+    return output.good();
+  }
+
+  static int run(int argc, char **argv)
+  {
+    constexpr int argument_error = 1;
+    constexpr int data_error = 2;
+    constexpr int expected_argc = 4;
+    constexpr std::size_t stack_capacity = 10000;
+    if (argc != expected_argc || (std::strcmp(argv[1], "1") != 0 && std::strcmp(argv[1], "2") != 0))
+    {
+      std::cerr << "Invalid arguments\n";
+      return argument_error;
+    }
+    std::ifstream input(argv[2]);
+    std::ofstream output(argv[3]);
+    if (!input || !output)
+    {
+      std::cerr << "File error\n";
+      return argument_error;
+    }
+    std::size_t rows = 0;
+    std::size_t cols = 0;
+    if (!readDimension(input, rows) || !readDimension(input, cols))
+    {
+      std::cerr << "Invalid matrix dimensions\n";
+      return data_error;
+    }
+    const std::size_t max_size = std::numeric_limits< std::size_t >::max() / sizeof(int);
+    if (cols != 0 && rows > max_size / cols)
+    {
+      std::cerr << "Matrix is too large\n";
+      return data_error;
+    }
+    const std::size_t size = rows * cols;
+    bool success = false;
+    if (std::strcmp(argv[1], "1") == 0)
+    {
+      if (size > stack_capacity)
+      {
+        std::cerr << "Matrix is too large for fixed storage\n";
+        return data_error;
+      }
+      int matrix[stack_capacity] = {};
+      success = processMatrix(input, output, matrix, rows, cols);
+    }
+    else
+    {
+      int *matrix = new (std::nothrow) int[size];
+      if (matrix == nullptr)
+      {
+        std::cerr << "Memory allocation error\n";
+        return data_error;
+      }
+      success = processMatrix(input, output, matrix, rows, cols);
+      delete[] matrix;
+    }
+    if (!success)
+    {
+      std::cerr << "Matrix input or output error\n";
+      return data_error;
+    }
     return 0;
   }
 }
