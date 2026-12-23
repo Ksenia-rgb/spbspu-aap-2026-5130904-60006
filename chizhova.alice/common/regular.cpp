@@ -11,7 +11,8 @@ chizhova::Regular::Regular(const point_t& center, double vertex_count, double ra
 {
   detail::validatePoint(center);
   detail::validatePositive(radius, "Polygon radius must be positive and finite.");
-  if (!std::isfinite(vertex_count) || vertex_count < 3.0 || std::floor(vertex_count) != vertex_count)
+  constexpr double min_vertices = 3.0;
+  if (!std::isfinite(vertex_count) || vertex_count < min_vertices || std::floor(vertex_count) != vertex_count)
   {
     throw std::invalid_argument("The polygon needs a whole number of vertices, at least three.");
   }

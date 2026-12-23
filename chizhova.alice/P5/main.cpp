@@ -10,6 +10,27 @@
 #include "../common/shapes/regular.hpp"
 #include "../common/shapes/ring.hpp"
 
+namespace chizhova
+{
+  double readNumber(std::istream& input);
+}
+
+double chizhova::readNumber(std::istream& input)
+{
+  std::string token;
+  if (!(input >> token))
+  {
+    throw std::invalid_argument("Enter two coordinates and a positive scale factor.");
+  }
+  std::istringstream number_input(token);
+  double value = 0.0;
+  if (!(number_input >> value) || !number_input.eof())
+  {
+    throw std::invalid_argument("Invalid numeric input.");
+  }
+  return value;
+}
+
 int main()
 {
   try
@@ -34,21 +55,8 @@ int main()
     chizhova::printSummary(std::cout, "Before scaling", shapes, names, count);
 
     std::cout << "Enter the scaling center (x y) and factor:\n";
-    chizhova::point_t pivot = {};
-    std::string factor_token;
-    if (!(std::cin >> pivot.x >> pivot.y >> factor_token))
-    {
-      std::cerr << "Enter two coordinates and a positive scale factor.\n";
-      return 1;
-    }
-
-    std::istringstream factor_input(factor_token);
-    double factor = 0.0;
-    if (!(factor_input >> factor) || !factor_input.eof())
-    {
-      std::cerr << "Invalid scale factor.\n";
-      return 1;
-    }
+    const chizhova::point_t pivot = {chizhova::readNumber(std::cin), chizhova::readNumber(std::cin)};
+    const double factor = chizhova::readNumber(std::cin);
 
     chizhova::scaleShapes(shapes, count, pivot, factor);
     chizhova::printSummary(std::cout, "After scaling", shapes, names, count);

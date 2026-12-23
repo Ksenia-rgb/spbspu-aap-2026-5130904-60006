@@ -19,18 +19,16 @@ namespace
   {
     const double half_width = frame.width / 2.0;
     const double half_height = frame.height / 2.0;
-    return {
-      chizhova::detail::finiteResult(frame.pos.x - half_width),
-      chizhova::detail::finiteResult(frame.pos.x + half_width),
-      chizhova::detail::finiteResult(frame.pos.y - half_height),
-      chizhova::detail::finiteResult(frame.pos.y + half_height)
-    };
+    return {chizhova::detail::finiteResult(frame.pos.x - half_width),
+        chizhova::detail::finiteResult(frame.pos.x + half_width),
+        chizhova::detail::finiteResult(frame.pos.y - half_height),
+        chizhova::detail::finiteResult(frame.pos.y + half_height)};
   }
 
   void printFrame(std::ostream& out, const chizhova::rectangle_t& frame)
   {
-    out << "frame center = (" << frame.pos.x << ", " << frame.pos.y
-        << "), width = " << frame.width << ", height = " << frame.height << '\n';
+    out << "frame center = (" << frame.pos.x << ", " << frame.pos.y << "), width = " << frame.width
+        << ", height = " << frame.height << '\n';
   }
 
   chizhova::point_t getCenter(chizhova::Shape& shape)
@@ -118,7 +116,8 @@ chizhova::rectangle_t chizhova::getGroupFrame(const Shape* const shapes[], std::
 
   const double width = detail::finiteResult(group.right - group.left);
   const double height = detail::finiteResult(group.top - group.bottom);
-  return {width, height, {group.left + width / 2.0, group.bottom + height / 2.0}};
+  constexpr double half = 0.5;
+  return {width, height, {group.left + width * half, group.bottom + height * half}};
 }
 
 void chizhova::scaleShapes(Shape* const shapes[], std::size_t count, const point_t& pivot, double factor)
@@ -141,8 +140,8 @@ void chizhova::scaleShapes(Shape* const shapes[], std::size_t count, const point
   }
 }
 
-void chizhova::printSummary(std::ostream& out, const char* title, const Shape* const shapes[],
-    const char* const names[], std::size_t count)
+void chizhova::printSummary(
+    std::ostream& out, const char* title, const Shape* const shapes[], const char* const names[], std::size_t count)
 {
   const double area = getTotalArea(shapes, count);
   const rectangle_t frame = getGroupFrame(shapes, count);
