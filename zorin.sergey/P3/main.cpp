@@ -1,6 +1,5 @@
 #include <algorithm>
 #include <cstddef>
-#include <cstring>
 #include <fstream>
 #include <iostream>
 #include <limits>
@@ -102,9 +101,12 @@ namespace zorin {
   }
 }
 
-int main(int argc, char ** argv)
+int main(const int argc, char ** argv)
 {
-  if (argc != 4 || (std::strcmp(argv[1], "1") != 0 && std::strcmp(argv[1], "2") != 0)) {
+  constexpr int arg_count = 4;
+  constexpr char fixed_mode = '1';
+  constexpr char dynamic_mode = '2';
+  if (argc != arg_count || (argv[1][0] != fixed_mode && argv[1][0] != dynamic_mode) || argv[1][1] != '\0') {
     std::cerr << "Usage: lab 1|2 input output\n";
     return zorin::args_error;
   }
@@ -123,7 +125,7 @@ int main(int argc, char ** argv)
     return zorin::data_error;
   }
   const size_t size = n * m;
-  if (argv[1][0] == '1') {
+  if (argv[1][0] == fixed_mode) {
     if (size > zorin::limit) {
       std::cerr << "Matrix exceeds the fixed array capacity\n";
       return zorin::data_error;
