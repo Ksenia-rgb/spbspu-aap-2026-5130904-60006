@@ -28,18 +28,18 @@ char* bychkova::readLine(std::istream& in)
   char ch = '\0';
   while (in.get(ch) && ch != '\n') {
     if (len + 1 == cap) {
-      const std::size_t nextCap = cap * GROWTH_FACTOR;
-      char* nextBuf = static_cast< char* >(std::malloc(nextCap));
-      if (nextBuf == nullptr) {
+      const std::size_t next_cap = cap * GROWTH_FACTOR;
+      char* const next_buf = static_cast< char* >(std::malloc(next_cap));
+      if (next_buf == nullptr) {
         std::free(buf);
         return nullptr;
       }
       for (std::size_t i = 0; i < len; ++i) {
-        nextBuf[i] = buf[i];
+        next_buf[i] = buf[i];
       }
       std::free(buf);
-      buf = nextBuf;
-      cap = nextCap;
+      buf = next_buf;
+      cap = next_cap;
     }
     buf[len] = ch;
     ++len;
@@ -100,13 +100,13 @@ char* bychkova::findMissing(char* dest, const char* src)
 
 int main()
 {
-  char* line = bychkova::readLine(std::cin);
+  char* const line = bychkova::readLine(std::cin);
   if (line == nullptr) {
     std::cerr << "Failed to allocate memory or read input\n";
     return 1;
   }
 
-  char* missing = static_cast< char* >(std::malloc(RESULT_BUFFER_SIZE));
+  char* const missing = static_cast< char* >(std::malloc(RESULT_BUFFER_SIZE));
   if (missing == nullptr) {
     std::free(line);
     std::cerr << "Failed to allocate memory for result\n";
