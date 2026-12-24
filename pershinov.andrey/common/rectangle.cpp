@@ -32,4 +32,7 @@ namespace pershinov
     width *= s;
     height *= s;
   }
+  Shape* Rectangle::clone() const {
+    return new Rectangle(*this);
+ }
 }

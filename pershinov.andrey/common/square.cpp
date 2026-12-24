@@ -32,4 +32,7 @@ namespace pershinov
     width *= s;
     height *= s;
   }
+  Shape* Square::clone() const {
+    return new Square(*this);
+  }
 }

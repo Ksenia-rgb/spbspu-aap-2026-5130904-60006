@@ -14,6 +14,7 @@ namespace pershinov
     void move(point_t a) noexcept override;
     void move(double x, double y) noexcept override;
     void scale(double s) noexcept override;
+    Shape* clone() const override;
   };
 }
 #endif

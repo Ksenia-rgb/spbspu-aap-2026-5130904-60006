@@ -34,4 +34,9 @@ namespace pershinov
   {
     radius_ *= s;
   }
+
+  Shape* Circle::clone() const
+  {
+    return new Circle(*this);
+  }
 }
