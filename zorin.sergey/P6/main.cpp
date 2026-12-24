@@ -1,12 +1,16 @@
 #include <exception>
 #include <iostream>
+#if __has_include(<demo.hpp>)
 #include <demo.hpp>
+#else
+#include "../common/demo.hpp"
+#endif
 #include "composite-shape.hpp"
 
 int main()
 {
   try {
-    zorin::DemoFigures figures;
+    const zorin::DemoFigures figures;
     zorin::CompositeShape shapes;
     shapes.append(figures.rubber);
     shapes.preappend(figures.rect);

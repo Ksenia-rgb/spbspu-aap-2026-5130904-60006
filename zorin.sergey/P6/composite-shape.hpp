@@ -2,7 +2,11 @@
 #define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
+#if __has_include(<shape.hpp>)
 #include <shape.hpp>
+#else
+#include "../common/shape.hpp"
+#endif
 
 namespace zorin {
   class CompositeShape {

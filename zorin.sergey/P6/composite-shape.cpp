@@ -7,7 +7,7 @@ zorin::CompositeShape::CompositeShape() noexcept:
   size_(0)
 {}
 
-zorin::CompositeShape::CompositeShape(const CompositeShape & other):
+zorin::CompositeShape::CompositeShape(const CompositeShape &other):
   CompositeShape()
 {
   shapes_ = new Shape *[other.size_];
@@ -17,7 +17,7 @@ zorin::CompositeShape::CompositeShape(const CompositeShape & other):
   }
 }
 
-zorin::CompositeShape::CompositeShape(CompositeShape && other) noexcept:
+zorin::CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
   CompositeShape()
 {
   swap(other);
@@ -28,7 +28,7 @@ zorin::CompositeShape::~CompositeShape()
   clear();
 }
 
-zorin::CompositeShape & zorin::CompositeShape::operator=(const CompositeShape & other)
+zorin::CompositeShape &zorin::CompositeShape::operator=(const CompositeShape &other)
 {
   if (this != &other) {
     CompositeShape copy(other);
@@ -37,7 +37,7 @@ zorin::CompositeShape & zorin::CompositeShape::operator=(const CompositeShape & 
   return *this;
 }
 
-zorin::CompositeShape & zorin::CompositeShape::operator=(CompositeShape && other) noexcept
+zorin::CompositeShape &zorin::CompositeShape::operator=(CompositeShape &&other) noexcept
 {
   if (this != &other) {
     clear();
@@ -46,28 +46,28 @@ zorin::CompositeShape & zorin::CompositeShape::operator=(CompositeShape && other
   return *this;
 }
 
-void zorin::CompositeShape::swap(CompositeShape & other) noexcept
+void zorin::CompositeShape::swap(CompositeShape &other) noexcept
 {
   std::swap(shapes_, other.shapes_);
   std::swap(size_, other.size_);
 }
 
-void zorin::CompositeShape::preappend(const Shape & shape)
+void zorin::CompositeShape::preappend(const Shape &shape)
 {
   add(0, shape);
 }
 
-void zorin::CompositeShape::append(const Shape & shape)
+void zorin::CompositeShape::append(const Shape &shape)
 {
   add(size_, shape);
 }
 
-void zorin::CompositeShape::add(size_t index, const Shape & shape)
+void zorin::CompositeShape::add(size_t index, const Shape &shape)
 {
   if (index > size_) {
     throw std::out_of_range("Invalid insertion index");
   }
-  Shape ** next = new Shape *[size_ + 1];
+  Shape **const next = new Shape *[size_ + 1];
   try {
     next[index] = shape.clone();
   } catch (...) {
@@ -126,32 +126,32 @@ bool zorin::CompositeShape::empty() const noexcept
   return size_ == 0;
 }
 
-zorin::Shape * const * zorin::CompositeShape::data() noexcept
+zorin::Shape *const *zorin::CompositeShape::data() noexcept
 {
   return shapes_;
 }
 
-zorin::Shape & zorin::CompositeShape::first()
+zorin::Shape &zorin::CompositeShape::first()
 {
   return at(0);
 }
 
-const zorin::Shape & zorin::CompositeShape::first() const
+const zorin::Shape &zorin::CompositeShape::first() const
 {
   return at(0);
 }
 
-zorin::Shape & zorin::CompositeShape::last()
+zorin::Shape &zorin::CompositeShape::last()
 {
   return at(size_ - 1);
 }
 
-const zorin::Shape & zorin::CompositeShape::last() const
+const zorin::Shape &zorin::CompositeShape::last() const
 {
   return at(size_ - 1);
 }
 
-zorin::Shape & zorin::CompositeShape::at(size_t index)
+zorin::Shape &zorin::CompositeShape::at(size_t index)
 {
   if (index >= size_) {
     throw std::out_of_range("Invalid shape index");
@@ -159,7 +159,7 @@ zorin::Shape & zorin::CompositeShape::at(size_t index)
   return get(index);
 }
 
-const zorin::Shape & zorin::CompositeShape::at(size_t index) const
+const zorin::Shape &zorin::CompositeShape::at(size_t index) const
 {
   if (index >= size_) {
     throw std::out_of_range("Invalid shape index");
@@ -167,12 +167,12 @@ const zorin::Shape & zorin::CompositeShape::at(size_t index) const
   return get(index);
 }
 
-zorin::Shape & zorin::CompositeShape::get(size_t index) noexcept
+zorin::Shape &zorin::CompositeShape::get(size_t index) noexcept
 {
   return *shapes_[index];
 }
 
-const zorin::Shape & zorin::CompositeShape::get(size_t index) const noexcept
+const zorin::Shape &zorin::CompositeShape::get(size_t index) const noexcept
 {
   return *shapes_[index];
 }

@@ -1,6 +1,10 @@
 #include <exception>
 #include <iostream>
+#if __has_include(<demo.hpp>)
 #include <demo.hpp>
+#else
+#include "../common/demo.hpp"
+#endif
 
 int main()
 {
