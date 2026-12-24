@@ -82,24 +82,26 @@ namespace zorin {
 
 int main()
 {
+  constexpr int memoryError = 1;
+  constexpr int inputError = 2;
   char * line = nullptr;
   char * result = nullptr;
   try {
     line = zorin::readLine(std::cin);
     if (!line) {
       std::cerr << "Cannot allocate memory for the string\n";
-      return 1;
+      return memoryError;
     }
     if (std::cin.bad() || (std::cin.eof() && !*line)) {
       delete[] line;
       std::cerr << "Cannot read the input string\n";
-      return 2;
+      return inputError;
     }
     result = new char[zorin::charCount];
   } catch (...) {
     delete[] line;
     std::cerr << "Cannot allocate memory for the string\n";
-    return 1;
+    return memoryError;
   }
   std::cout << zorin::missingLetters(line, result) << '\n';
   std::cout << zorin::uncommon(line, "abc ef", result) << '\n';
