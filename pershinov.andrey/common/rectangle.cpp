@@ -1,7 +1,6 @@
 #include "./rectangle.hpp"
 
-namespace pershinov
-{
+namespace pershinov {
   Rectangle::Rectangle(double width, double height, point_t pos):
     rectangle_t{width, height, pos}
   {}
@@ -32,7 +31,8 @@ namespace pershinov
     width *= s;
     height *= s;
   }
-  Shape* Rectangle::clone() const {
+  Shape *Rectangle::clone() const
+  {
     return new Rectangle(*this);
- }
+  }
 }
