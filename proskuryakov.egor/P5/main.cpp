@@ -3,6 +3,7 @@
 #include <iostream>
 #include <stdexcept>
 
+#include "../common/shape-utils.hpp"
 #include "../common/base-types.hpp"
 #include "../common/bubble.hpp"
 #include "../common/diamond.hpp"
@@ -13,27 +14,6 @@ namespace proskuryakov
 {
   const int err_invalid_data = 1;
   const double half = 0.5;
-
-  void scaleShape(Shape& shape, const point_t& p, double k)
-  {
-    const point_t before = shape.getFrameRect().pos;
-    shape.move(p);
-    const point_t after = shape.getFrameRect().pos;
-    shape.scale(k);
-    shape.move((before.x - after.x) * k, (before.y - after.y) * k);
-  }
-
-  void scaleAll(Shape* const* shapes, std::size_t size, const point_t& p, double k)
-  {
-    if (k <= 0.0)
-    {
-      throw std::invalid_argument("Scale factor must be positive");
-    }
-    for (std::size_t i = 0; i < size; ++i)
-    {
-      scaleShape(*shapes[i], p, k);
-    }
-  }
 
   rectangle_t getTotalFrame(Shape* const* shapes, std::size_t size)
   {
@@ -55,12 +35,6 @@ namespace proskuryakov
       top = std::max(top, frame.pos.y + frame.height * half);
     }
     return {right - left, top - bottom, {(left + right) * half, (bottom + top) * half}};
-  }
-
-  void printFrame(std::ostream& out, const rectangle_t& frame)
-  {
-    out << "width = " << frame.width << ", height = " << frame.height;
-    out << ", center = (" << frame.pos.x << ", " << frame.pos.y << ")\n";
   }
 
   void printShapes(std::ostream& out, const char* const* names, Shape* const* shapes, std::size_t size)
