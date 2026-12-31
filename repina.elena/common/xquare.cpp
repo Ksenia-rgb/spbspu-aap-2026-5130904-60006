@@ -42,3 +42,8 @@ void repina::Xquare::scale(double k)
   }
   length_ *= k;
 }
+
+repina::Xquare* repina::Xquare::clone() const
+{
+  return new Xquare(*this);
+}

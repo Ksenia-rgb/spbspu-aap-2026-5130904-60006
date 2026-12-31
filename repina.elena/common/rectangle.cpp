@@ -39,3 +39,8 @@ void repina::Rectangle::scale(double k)
   rect_.width *= k;
   rect_.height *= k;
 }
+
+repina::Shape* repina::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}

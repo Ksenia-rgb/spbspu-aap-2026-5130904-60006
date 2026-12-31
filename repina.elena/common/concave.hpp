@@ -13,6 +13,7 @@ namespace repina {
     void move(point_t end) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
+    Concave* clone() const override;
 
   private:
     static constexpr std::size_t vertex_count = 4;

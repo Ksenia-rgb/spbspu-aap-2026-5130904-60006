@@ -131,3 +131,8 @@ void repina::Concave::scale(double k)
     arr_[i].y = cord_centre.y + (arr_[i].y - cord_centre.y) * k;
   }
 }
+
+repina::Concave* repina::Concave::clone() const
+{
+  return new Concave(*this);
+}
