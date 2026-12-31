@@ -9,7 +9,7 @@
 
 namespace proskuryakov
 {
-  namespace utils 
+  namespace utils
   {
     void scaleShape(Shape& shape, const point_t& p, double k);
     void scaleAll(Shape* const* shapes, std::size_t size, const point_t& p, double k);
