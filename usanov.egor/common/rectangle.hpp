@@ -1,6 +1,8 @@
 #ifndef RECTANGLE_HPP
 #define RECTANGLE_HPP
 
+#include <memory>
+
 #include "shape.hpp"
 
 namespace usanov {
@@ -13,7 +15,9 @@ namespace usanov {
     void move(point_t new_center) override;
     void move(double dx, double dy) override;
     void scale(double coefficient) override;
-    point_t getCenter() const;
+    point_t getCenter() const override;
+    std::unique_ptr< Shape > clone() const override;
+
   private:
     rectangle_t rect_;
   };

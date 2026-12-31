@@ -19,7 +19,7 @@ namespace usanov {
       return a.x * b.y - a.y * b.x;
     }
 
-    bool segmentIntersection(point_t a, point_t b, point_t c, point_t d, point_t & out)
+    bool intersect(point_t a, point_t b, point_t c, point_t d, point_t & out)
     {
       const point_t ab = sub(b, a);
       const point_t cd = sub(d, c);
@@ -44,13 +44,14 @@ namespace usanov {
     shift_(0)
   {
     point_t o{0.0, 0.0};
-    if (segmentIntersection(vertices_[0], vertices_[1], vertices_[2], vertices_[3], o)) {
-      shift_ = 0;
-    } else if (segmentIntersection(vertices_[1], vertices_[2], vertices_[3], vertices_[0], o)) {
+    bool found = intersect(p1, p2, p3, p4, o);
+    shift_ = 0;
+    if (!found) {
+      found = intersect(p2, p3, p4, p1, o);
       shift_ = 1;
-    } else {
-      throw std::invalid_argument("Complexquad: вершины должны задавать "
-                                  "четырёхугольник с самопересечением");
+    }
+    if (!found) {
+      throw std::invalid_argument("Complexquad: нет самопересечения");
     }
     center_ = o;
   }
@@ -62,22 +63,28 @@ namespace usanov {
 
   double Complexquad::getArea() const
   {
-    const double loop1 = std::fabs(cross(sub(vertex(1), center_), sub(vertex(2), center_)));
-    const double loop2 = std::fabs(cross(sub(vertex(3), center_), sub(vertex(0), center_)));
+    const point_t o = center_;
+    const point_t a1 = sub(vertex(1), o);
+    const point_t a2 = sub(vertex(2), o);
+    const point_t a3 = sub(vertex(3), o);
+    const point_t a0 = sub(vertex(0), o);
+    const double loop1 = std::fabs(cross(a1, a2));
+    const double loop2 = std::fabs(cross(a3, a0));
     return (loop1 + loop2) / HALF;
   }
 
   rectangle_t Complexquad::getFrameRect() const
   {
-    double min_x = vertices_[0].x, max_x = min_x;
-    double min_y = vertices_[0].y, max_y = min_y;
+    double min_x = vertices_[0].x, max_x = vertices_[0].x;
+    double min_y = vertices_[0].y, max_y = vertices_[0].y;
     for (int i = 1; i < VERTEX_COUNT; ++i) {
       min_x = std::min(min_x, vertices_[i].x);
       max_x = std::max(max_x, vertices_[i].x);
       min_y = std::min(min_y, vertices_[i].y);
       max_y = std::max(max_y, vertices_[i].y);
     }
-    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / HALF, (min_y + max_y) / HALF}};
+    const point_t pos{(min_x + max_x) / HALF, (min_y + max_y) / HALF};
+    return {max_x - min_x, max_y - min_y, pos};
   }
 
   void Complexquad::move(point_t new_center)
@@ -98,7 +105,7 @@ namespace usanov {
   void Complexquad::scale(double coefficient)
   {
     if (!(coefficient > 0.0)) {
-      throw std::invalid_argument("Complexquad::scale: коэффициент должен быть положительным");
+      throw std::invalid_argument("Complexquad: коэффициент > 0");
     }
     for (point_t & v : vertices_) {
       v.x = center_.x + coefficient * (v.x - center_.x);
@@ -109,5 +116,10 @@ namespace usanov {
   point_t Complexquad::getCenter() const
   {
     return center_;
+  }
+
+  std::unique_ptr< Shape > Complexquad::clone() const
+  {
+    return std::make_unique< Complexquad >(*this);
   }
 }
