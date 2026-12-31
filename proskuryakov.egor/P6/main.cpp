@@ -3,13 +3,13 @@
 #include <new>
 #include <stdexcept>
 
-#include <base-types.hpp>
-#include <bubble.hpp>
-#include <composite-shape.hpp>
-#include <diamond.hpp>
-#include <rectangle.hpp>
-#include <shape-utils.hpp>
-#include <shape.hpp>
+#include "../common/base-types.hpp"
+#include "../common/bubble.hpp"
+#include "../common/composite-shape.hpp"
+#include "../common/diamond.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape-utils.hpp"
+#include "../common/shape.hpp"
 
 namespace proskuryakov
 {
