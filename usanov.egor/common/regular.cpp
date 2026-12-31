@@ -18,22 +18,25 @@ namespace usanov {
     radius_(radius)
   {
     if (vertex_count < MIN_VERTEX_COUNT) {
-      throw std::invalid_argument("Regular: количество углов должно быть не меньше трёх");
+      throw std::invalid_argument("Regular: углов меньше трёх");
     }
     if (!(radius > 0.0)) {
-      throw std::invalid_argument("Regular: радиус должен быть положительным");
+      throw std::invalid_argument("Regular: радиус должен быть > 0");
     }
   }
 
   point_t Regular::vertex(int i) const
   {
     const double angle = TWO_PI * i / vertex_count_;
-    return {center_.x + radius_ * std::cos(angle), center_.y + radius_ * std::sin(angle)};
+    const double x = center_.x + radius_ * std::cos(angle);
+    const double y = center_.y + radius_ * std::sin(angle);
+    return {x, y};
   }
 
   double Regular::getArea() const
   {
-    return vertex_count_ * radius_ * radius_ * std::sin(TWO_PI / vertex_count_) / HALF;
+    const double angle = TWO_PI / vertex_count_;
+    return vertex_count_ * radius_ * radius_ * std::sin(angle) / HALF;
   }
 
   rectangle_t Regular::getFrameRect() const
@@ -48,7 +51,8 @@ namespace usanov {
       min_y = std::min(min_y, v.y);
       max_y = std::max(max_y, v.y);
     }
-    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / HALF, (min_y + max_y) / HALF}};
+    const point_t pos{(min_x + max_x) / HALF, (min_y + max_y) / HALF};
+    return {max_x - min_x, max_y - min_y, pos};
   }
 
   void Regular::move(point_t new_center)
@@ -65,7 +69,7 @@ namespace usanov {
   void Regular::scale(double coefficient)
   {
     if (!(coefficient > 0.0)) {
-      throw std::invalid_argument("Regular::scale: коэффициент должен быть положительным");
+      throw std::invalid_argument("Regular: коэффициент > 0");
     }
     radius_ *= coefficient;
   }
@@ -73,5 +77,10 @@ namespace usanov {
   point_t Regular::getCenter() const
   {
     return center_;
+  }
+
+  std::unique_ptr< Shape > Regular::clone() const
+  {
+    return std::make_unique< Regular >(*this);
   }
 }
