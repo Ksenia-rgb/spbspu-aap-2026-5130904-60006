@@ -3,13 +3,13 @@
 #include <new>
 #include <stdexcept>
 
-#include "../common/base-types.hpp"
-#include "../common/bubble.hpp"
-#include "../common/diamond.hpp"
-#include "../common/rectangle.hpp"
-#include "../common/shape-utils.hpp"
-#include "../common/shape.hpp"
-#include "../common/composite-shape.hpp"
+#include <base-types.hpp>
+#include <bubble.hpp>
+#include <composite-shape.hpp>
+#include <diamond.hpp>
+#include <rectangle.hpp>
+#include <shape-utils.hpp>
+#include <shape.hpp>
 
 namespace proskuryakov
 {
@@ -37,7 +37,7 @@ int main()
     shapes.add(1, proskuryakov::Diamond(diamond_center, diamond_horizontal, diamond_vertical));
 
     std::cout << "Before scaling:\n";
-    proskuryakov::printShapes(std::cout, shapes.data(), shapes.size());
+    proskuryakov::utils::printShapes(std::cout, shapes.data(), shapes.size());
 
     proskuryakov::point_t p = {0.0, 0.0};
     double k = 0.0;
@@ -48,10 +48,10 @@ int main()
       return proskuryakov::err_invalid_data;
     }
 
-    proskuryakov::scaleAll(shapes.data(), shapes.size(), p, k);
+    proskuryakov::utils::scaleAll(shapes.data(), shapes.size(), p, k);
 
     std::cout << "After scaling:\n";
-    proskuryakov::printShapes(std::cout, shapes.data(), shapes.size());
+    proskuryakov::utils::printShapes(std::cout, shapes.data(), shapes.size());
   }
   catch (const std::invalid_argument& e)
   {
